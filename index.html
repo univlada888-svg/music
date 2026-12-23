@@ -4,620 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Надежда Маренина — стихи, песни и романсы. Познакомьтесь с музыкой DEMEOS и UniVlada.">
-  <title>Надежда Маренина — стихи, песни и романсы</title>
-  <style>
-:root {
-  color-scheme: light;
-  --ink: #102647;
-  --navy: #102647;
-  --blue: #284c7c;
-  --sky: #9cc9f0;
-  --ash: #e2e6ec;
-  --white: #f8fafc;
-  --muted: #c1d3e6;
-  --serif: Georgia, 'Times New Roman', serif;
-  font: 16px/1.6 'Segoe UI', Arial, sans-serif;
-  scroll-padding-top: 85px;
-}
-* { box-sizing: border-box; }
-body { margin: 0; color: var(--ink); background: var(--white); }
-img { display: block; max-width: 100%; }
-a { color: inherit; }
-button, input { font: inherit; }
-button, summary { cursor: pointer; }
-:focus-visible { outline: 3px solid #5689bd; outline-offset: 4px; }
-.skip { position: fixed; left: 12px; top: -90px; z-index: 20; background: white; color: var(--ink); padding: 8px; }
-.skip:focus { top: 8px; }
-.wrap { width: min(1180px, calc(100% - 88px)); margin-inline: auto; }
-.header { position: sticky; top: 0; z-index: 5; background: #102647; color: var(--white); border-bottom: 1px solid #ffffff25; }
-.bar { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 73px; }
-.brand { display: inline-flex; gap: 11px; align-items: center; text-decoration: none; font-family: var(--serif); font-size: 19px; line-height: 1.15; }
-.monogram { border: 1px solid #9cc9f080; border-radius: 50%; min-width: 37px; height: 37px; display: grid; place-items: center; color: var(--sky); font-size: 15px; }
-nav { display: flex; gap: clamp(12px, 2.2vw, 33px); }
-nav a { font-size: 14px; padding-block: 9px; text-decoration: none; }
-nav a:hover, .footer a:hover { color: var(--sky); text-decoration: underline; text-underline-offset: 5px; }
-.menu-button { display: none; color: inherit; background: none; border: 1px solid #9cc9f080; border-radius: 5px; padding: 6px 10px; white-space: nowrap; }
-.hero { background: radial-gradient(ellipse at 75% 30%, #284c7c 0%, #142e52 46%, #102647 78%); color: var(--white); overflow: hidden; }
-.hero-inner { display: grid; grid-template-columns: 1fr 1.04fr; align-items: center; gap: clamp(30px, 6vw, 90px); padding-block: clamp(46px, 6.7vw, 100px); }
-.hero-copy { position: relative; z-index: 1; }
-.kicker { margin: 0 0 14px; font-size: .88rem; letter-spacing: .06em; font-weight: 600; }
-.hero .kicker, .artist .kicker { color: var(--sky); }
-h1, h2 { font-family: var(--serif); font-weight: 400; margin: 0; line-height: 1; }
-h1 { font-size: clamp(57px, 7.5vw, 110px); letter-spacing: -.055em; }
-h2 { font-size: clamp(39px, 5vw, 68px); letter-spacing: -.045em; }
-.intro { max-width: 33ch; color: #d3e2f1; font-size: clamp(16px, 1.6vw, 20px); margin: 26px 0; }
-.hero-links { display: flex; flex-wrap: wrap; gap: 10px; }
-.button { display: inline-flex; justify-content: center; align-items: center; gap: 15px; border: 1px solid transparent; border-radius: 5px; min-height: 46px; padding: 10px 17px; font-weight: 600; font-size: .91rem; text-decoration: none; }
-.primary { background: #dceaf8; color: var(--ink); }
-.primary:hover { background: white; }
-.outline { color: var(--white); border-color: #9cc9f0a0; }
-.outline:hover { background: #ffffff19; }
-.dark { background: var(--navy); color: var(--white); }
-.dark:hover { background: var(--blue); }
-.portrait { position: relative; padding: 9px; border: 1px solid #9cc9f065; border-radius: 49% 49% 8px 8px / 22% 22% 8px 8px; overflow: hidden; background: #193d66; }
-.portrait img { width: 100%; height: auto; aspect-ratio: 1.12; object-fit: cover; object-position: center top; border-radius: inherit; }
-.light { background: #f1f4f8; }
-.editorial { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(25px, 6vw, 80px); align-items: center; padding-block: clamp(56px, 8vw, 115px); }
-.editorial .kicker { color: #325782; }
-.text p, .contacts p { font-size: clamp(16px, 1.6vw, 20px); max-width: 49ch; }
-.text p:first-child { margin-top: 0; }
-.music { background: #132d51; color: var(--white); }
-.artist { display: grid; grid-template-columns: .92fr 1fr; align-items: center; gap: clamp(32px, 8vw, 115px); padding-block: clamp(54px, 7vw, 100px); }
-.artist + .artist { border-top: 1px solid #9cc9f03b; }
-.artist-reverse { grid-template-columns: 1fr .92fr; }
-.artist-reverse .logo-panel { order: 2; }
-.logo-panel { min-width: 0; aspect-ratio: 1.45; display: grid; place-items: center; border-radius: 6px; border: 1px solid #f8fafc; overflow: hidden; }
-.demeos { background: radial-gradient(ellipse at 25% 15%, #fafbfc, #ccd9e9); }
-.univlada { background: radial-gradient(ellipse at 72% 15%, #fcf8ff, #d6ddeb); }
-.logo-panel img { width: min(80%, 330px); max-height: 100%; object-fit: contain; }
-.artist-copy > p:not(.kicker), details p { color: #d4e1ef; max-width: 52ch; }
-.artist-copy > p:not(.kicker) { margin-block: 19px 23px; }
-details { margin-top: 19px; max-width: 52ch; border-top: 1px solid #9cc9f04d; padding-top: 12px; }
-summary { color: #e2edf8; width: fit-content; }
-.contacts { background: var(--ash); }
-.footer { background: var(--navy); color: var(--white); }
-.footer .bar { flex-wrap: wrap; padding-block: 15px; font-size: .88rem; }
-dialog { width: min(460px, calc(100% - 28px)); max-height: calc(100% - 28px); border: 1px solid #b9c9dc; border-radius: 10px; padding: clamp(16px, 4vw, 27px); color: var(--ink); background: var(--white); }
-dialog::backdrop { background: #091a31b8; }
-.dialog-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-.dialog-head h2 { font-size: clamp(25px, 6vw, 35px); }
-.close { background: none; border: 1px solid #b9c9dc; border-radius: 4px; width: 36px; height: 36px; flex: 0 0 auto; font-size: 22px; color: var(--ink); }
-.notice { padding: 10px 12px; background: #e2eaf4; }
-form label { display: block; margin-top: 12px; font-weight: 600; }
-form label span, form small { font-weight: 400; color: #3a5473; }
-form input { width: 100%; padding: 9px; border: 1px solid #758ca7; border-radius: 4px; }
-.error { color: #9a2035; }
-#email-error, #demo-status { margin-block: 10px 0; }
-form .button { margin-top: 12px; }
-@media (max-width: 860px) {
-  :root { scroll-padding-top: 72px; }
-  .wrap { width: calc(100% - 36px); }
-  .bar { min-height: 62px; }
-  .menu-button { display: inline-block; }
-  nav { display: none; position: absolute; inset: 100% 0 auto; padding: 12px 18px 17px; background: var(--navy); border-bottom: 1px solid #9cc9f070; }
-  nav.open { display: grid; grid-template-columns: 1fr 1fr; }
-  nav a { min-height: 44px; }
-}
-@media (max-width: 650px) {
-  .hero-inner, .editorial, .artist, .artist-reverse { grid-template-columns: 1fr; }
-  .hero-inner { padding-block: 40px; }
-  .hero .intro { margin-block: 18px; }
-  h1 { font-size: clamp(48px, 11vw, 74px); }
-  .portrait { width: min(100%, 440px); }
-  .artist-reverse .logo-panel { order: 0; }
-  .logo-panel { width: min(100%, 440px); }
-  .editorial { gap: 18px; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  html { scroll-behavior: smooth; }
-}
-
-
-/* The author's blue-and-gold reference sets the tone for the opening screen. */
-.header { background: #0c264b; }
-.brand { gap: 12px; }
-.brand-mark { width: 76px; height: auto; }
-.brand small { display: block; margin-top: 5px; font: 11px/1.2 'Segoe UI', sans-serif; color: #e2edf8; }
-.hero {
-  position: relative;
-  background:
-    linear-gradient(153deg, transparent 68%, #acd1ff2e 75%, transparent 79%),
-    radial-gradient(ellipse at 9% 82%, #81a4d5 0%, transparent 39%),
-    radial-gradient(ellipse at 93% 27%, #597fb6, transparent 54%),
-    linear-gradient(120deg, #173d6d, #0b254a 63%, #16395f);
-}
-.hero::before {
-  content: '';
-  position: absolute;
-  inset: 14% auto 5% 0;
-  width: min(14vw, 175px);
-  background: url("media-1.jpeg") center / cover no-repeat;
-  opacity: .58;
-  mask-image: radial-gradient(ellipse at 25% 48%, #000 38%, transparent 76%);
-  pointer-events: none;
-}
-.hero-inner { position: relative; grid-template-columns: 1.24fr 1fr; gap: clamp(18px, 3vw, 48px); padding-block: clamp(32px, 4vw, 62px); }
-.hero h1 { font-size: clamp(42px, 5.15vw, 78px); line-height: 1.04; letter-spacing: -.035em; font-style: italic; color: #ffd18a; }
-.hero h1 span { display: block; margin-top: .13em; color: #fff5e3; font-size: .79em; }
-.hero-motto { display: table; margin: 17px 0 20px; padding: 3px 14px 5px; background: linear-gradient(100deg,#eebd75,#ffebc7); color: #192d49; font: italic clamp(20px, 2.45vw, 35px)/1.18 var(--serif); }
-.poem { margin: 0 0 20px; max-width: 650px; padding: clamp(12px, 2vw, 23px); background: linear-gradient(130deg,#243d64dc,#102d56f2); border: 1px solid #f3cf96; border-radius: 20px; box-shadow: inset 0 0 18px #edd6b82c, 0 0 18px #ffe2b22e; }
-.poem blockquote { margin: 0; color: #fff8ee; font: italic clamp(16px, 1.65vw, 24px)/1.33 var(--serif); }
-.poem figcaption { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin-top: 8px; }
-.poem figcaption img { order: 2; width: clamp(60px, 8vw, 102px); height: auto; }
-.poem figcaption a { font-size: .88rem; color: #ffdfa8; padding-block: 4px; text-underline-offset: 3px; }
-.portrait { align-self: stretch; position: relative; padding: 0; border: 0; border-radius: 0; background: none; display: grid; align-items: center; }
-.portrait img { width: 100%; aspect-ratio: auto; object-fit: contain; border-radius: 0; mask-image: radial-gradient(ellipse at 62% 48%, #000 47%, #000e 64%, transparent 88%); }
-.about-mark { width: 87px; height: auto; margin-top: 21px; padding: 7px; background: #132d51; border-radius: 5px; }
-.logo-panel { width: min(100%, 360px); aspect-ratio: 1; justify-self: center; display: grid; place-items: center; }
-.logo-panel img { width: 78%; height: auto; aspect-ratio: 1; max-height: none; object-fit: contain; object-position: center; }
-@media (max-width: 860px) {
-  .hero-inner { grid-template-columns: 1fr 0.9fr; }
-  .brand-mark { width: 58px; }
-}
-@media (max-width: 650px) {
-  .hero-inner { grid-template-columns: minmax(0, 1fr); gap: 11px; }
-  .hero h1 { font-size: clamp(36px, 9.5vw, 54px); }
-  .hero-motto { margin-block: 15px; }
-  .hero::before { width: 35vw; opacity: .34; }
-  .portrait { width: min(100%, 380px); justify-self: center; order: -1; max-height: 290px; }
-  .portrait img { display: block; max-height: 290px; margin-inline: auto; }
-  .logo-panel { width: min(100%, 300px); }
-  .brand { gap: 7px; font-size: 16px; }
-  .brand-mark { width: 46px; }
-  .brand small { font-size: 9px; }
-}
-
-/* Cover composition and illustrated artist links. */
-.hero-inner { grid-template-columns: minmax(0, 1.24fr) minmax(0, 1fr); align-items: center; padding-bottom: 12px; }
-.hero-copy { min-width: 0; }
-.hero h1 { font-size: clamp(36px, 4.65vw, 72px); }
-.hero h1 span { font-size: .82em; }
-.poem { margin-bottom: 0; }
-.portrait img { mask-image: radial-gradient(ellipse at 63% 43%, #000 48%, #000e 64%, transparent 88%); }
-.cover-links { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(155px, .7fr) minmax(0, 1fr); align-items: center; gap: clamp(14px, 3vw, 40px); padding-block: 20px clamp(36px, 5vw, 64px); }
-.cover-artist {
-  display: grid; grid-template-columns: minmax(70px, 38%) minmax(0, 1fr) auto; align-items: center;
-  min-height: 120px; overflow: hidden; border: 2px solid #ffd38d; border-radius: 22px;
-  background: linear-gradient(120deg, #24466f, #0d2549 72%); color: #fff8ee;
-  box-shadow: 0 0 16px #f6c58647, inset 0 0 12px #fbcb8825; text-decoration: none;
-}
-.cover-artist:hover { background: linear-gradient(120deg, #325987, #193b63 72%); }
-.cover-artist > img { width: 100%; height: 100%; min-height: 120px; max-height: 152px; object-fit: cover; object-position: center; }
-.cover-label { display: grid; gap: 5px; padding: 9px 5px 9px 10px; }
-.cover-label strong { font: 400 clamp(20px, 2.45vw, 36px)/1 var(--serif); }
-.cover-artist-vlada strong { font-style: italic; }
-.cover-label > span { font-size: clamp(12px, 1.15vw, 15px); line-height: 1.25; }
-.cover-arrow { display: grid; place-items: center; width: clamp(27px, 3vw, 41px); aspect-ratio: 1; margin-right: 9px; border: 1px solid #ffd38d; border-radius: 50%; color: #ffd38d; font-size: 13px; }
-.cover-course { text-align: center; color: #fff5e3; line-height: 1.35; }
-.cover-course span { display: block; color: #ffd38d; font-size: 32px; }
-.cover-course a { text-underline-offset: 4px; }
-@media (max-width: 940px) {
-  .cover-links { grid-template-columns: repeat(2, minmax(0,1fr)); }
-  .cover-course { grid-row: 2; grid-column: 1 / -1; }
-  .cover-course span { display: inline; margin-right: 6px; font-size: 20px; }
-}
-@media (max-width: 650px) {
-  .hero-inner { grid-template-columns: minmax(0,1fr); }
-  .hero h1 { font-size: clamp(35px, 9.5vw, 52px); }
-  .portrait { max-height: 265px; }
-  .portrait img { max-height: 265px; }
-}
-@media (max-width: 580px) {
-  .cover-links { grid-template-columns: minmax(0,1fr); max-width: 430px; }
-  .cover-course { grid-row: 3; }
-  .cover-label strong { font-size: 27px; }
-  .cover-label > span { font-size: 14px; }
-}
-
-.poem { padding: 0 clamp(0px, 1.5vw, 22px); background: none; border: 0; border-radius: 0; box-shadow: none; }
-.poem blockquote { text-shadow: 0 2px 6px #091a38; }
-.poem figcaption { margin-top: 0; }
-.poem-sign { order: 2; display: grid; justify-items: end; color: #ffdfa8; font: italic 24px/1 var(--serif); }
-.poem figcaption .poem-sign img { width: clamp(35px, 4vw, 62px); margin-right: 10px; }
-
-.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.hero-inner { min-height: clamp(450px, 43vw, 680px); display: flex; padding-block: 36px 16px; }
-.hero-copy { width: min(57%, 660px); }
-.hero .poem blockquote { font-size: clamp(21px, 2.12vw, 34px); line-height: 1.4; }
-.hero .portrait { position: absolute; inset: 0 calc(-1 * max(44px, (100vw - 1180px)/2)) 0 auto; width: min(53vw, 790px); max-height: none; align-items: stretch; pointer-events: none; }
-.hero .portrait img { height: 100%; max-height: none; object-fit: cover; object-position: center 27%; mask-image: linear-gradient(90deg, transparent, #000 23%), linear-gradient(180deg, transparent, #000 7%, #000 78%, transparent); mask-composite: intersect; }
-.poem-sign { position: relative; font-size: clamp(24px, 3vw, 41px); }
-.poem figcaption .poem-sign img { width: clamp(48px, 7.5vw, 111px); margin-right: 0; }
-.poem-sign::before { content: ''; position: absolute; right: 68%; bottom: .45em; width: clamp(55px, 10vw, 150px); height: .42em; border-bottom: 1px solid #ffdfa8; border-radius: 0 0 65% 58%; transform: rotate(-8deg); }
-.cover-links { grid-template-columns: repeat(2, minmax(0, 300px)); justify-content: space-between; padding-block: 12px 32px; }
-.cover-artist { min-height: 85px; border-radius: 15px; grid-template-columns: minmax(52px, 35%) minmax(0,1fr) auto; }
-.cover-artist > img { min-height: 85px; max-height: 104px; }
-.cover-label strong { font-size: clamp(17px, 2vw, 27px); }
-.cover-label > span { font-size: 12px; }
-.cover-arrow { width: 28px; }
-@media (max-width: 860px) {
-  .hero .portrait { right: -18px; width: 54vw; }
-}
-@media (max-width: 650px) {
-  .hero-inner { display: flex; flex-direction: column; min-height: auto; padding-block: 0 16px; gap: 0; }
-  .hero-copy { width: 100%; }
-  .hero .portrait { position: relative; inset: auto; align-self: center; width: calc(100% + 36px); height: clamp(240px, 66vw, 360px); }
-  .hero .portrait img { mask-image: linear-gradient(90deg, transparent, #000 16%, #000 92%, transparent), linear-gradient(180deg, transparent, #000 6%, #000 74%, transparent); mask-composite: intersect; object-position: center top; }
-  .hero .poem blockquote { font-size: clamp(17px, 4.7vw, 25px); }
-  .cover-links { grid-template-columns: repeat(2,minmax(0,1fr)); max-width: 530px; gap: 8px; }
-  .cover-artist { grid-template-columns: minmax(32px, 31%) minmax(0,1fr); min-height: 65px; border-radius: 10px; }
-  .cover-artist > img { min-height: 65px; max-height: 91px; }
-  .cover-label { padding: 6px 3px 6px 5px; }
-  .cover-label strong { font-size: clamp(14px, 4vw, 20px); }
-  .cover-label > span { font-size: clamp(10px,2.4vw,12px); overflow-wrap: anywhere; }
-  .cover-arrow { display: none; }
-}
-
-
-.hero .poem blockquote {
-  font-family: 'Segoe Script', 'Monotype Corsiva', cursive;
-  font-style: normal;
-  font-weight: 400;
-  font-size: clamp(18px, 1.8vw, 29px);
-  line-height: 1.58;
-}
-.hero .poem-sign { font-family: 'Segoe Script', 'Monotype Corsiva', cursive; font-style: normal; }
-@media (max-width: 650px) {
-  .hero .poem blockquote { font-size: clamp(16px, 4.1vw, 23px); }
-}
-
-.hero .portrait img { object-fit: contain; object-position: right center; }
-.hero .poem blockquote { font-family: 'Times New Roman', Georgia, serif; font-style: italic; font-size: clamp(20px, 2vw, 32px); line-height: 1.33; }
-.poem-sign::before { content: none; }
-.poem figcaption .poem-sign img { width: clamp(108px, 14vw, 225px); }
-.hero .poem-sign { font-family: 'Times New Roman', Georgia, serif; font-style: italic; }
-@media (max-width: 650px) {
-  .hero .portrait { height: clamp(265px, 82vw, 410px); }
-  .hero .portrait img { object-position: center; }
-  .hero .poem blockquote { font-size: clamp(17px, 4.65vw, 25px); }
-}
-
-.hero-copy { margin-top: clamp(44px, 8vw, 128px); }
-@media (max-width: 650px) {
-  .hero-copy { margin-top: 24px; }
-}
-
-.hero-inner { align-items: flex-end; padding-bottom: 5px; }
-.hero-copy { margin-top: 0; }
-.hero .poem { padding-inline: 0; }
-.hero .poem figcaption { justify-content: flex-end; }
-.hero .poem-sign { position: relative; }
-.hero .poem-sign > span { position: absolute; right: 2%; bottom: 1%; }
-.hero .poem-sign img { margin-right: 0; }
-.hero::before {
-  inset: 3% auto 5% 0;
-  width: min(22vw, 255px);
-  opacity: .46;
-  mix-blend-mode: screen;
-  mask-image: radial-gradient(ellipse at 27% 48%, #000 29%, transparent 76%);
-}
-.cover-links { padding-top: 10px; }
-@media (max-width: 650px) {
-  .hero-inner { align-items: stretch; }
-  .hero-copy { margin-top: 12px; }
-  .hero::before { width: 43vw; opacity: .29; }
-}
-
-/* Keep the poem and its signature close to the artist links. */
-.hero {
-  background:
-    radial-gradient(ellipse at 92% 23%, #6389bd 0%, transparent 52%),
-    radial-gradient(ellipse at 2% 72%, #6087b8 0%, transparent 43%),
-    linear-gradient(132deg, #1b426e, #0d2b53 62%, #183b67);
-}
-.hero-inner { min-height: clamp(490px, 46vw, 710px); padding-bottom: 0; }
-.hero .poem figcaption { margin-top: 5px; }
-.hero .poem-sign { padding-bottom: 8px; }
-.hero .poem-sign > span { right: 3%; bottom: 0; font-size: clamp(21px, 2.4vw, 32px); }
-.hero .poem figcaption .poem-sign img { width: clamp(113px, 12vw, 180px); }
-.cover-links { padding-top: 9px; }
-@media (max-width: 650px) {
-  .hero-inner { min-height: auto; }
-  .hero-copy { margin-top: 30px; }
-}
-
-.hero-inner { min-height: clamp(535px, 49vw, 758px); }
-.hero .poem figcaption { margin-top: 12px; }
-.hero .poem-sign { padding-bottom: 0; gap: 2px; }
-.hero .poem-sign > span { position: static; }
-.hero .poem figcaption .poem-sign img { width: clamp(110px, 12vw, 172px); }
-@media (max-width: 650px) {
-  .hero-inner { min-height: auto; }
-  .hero-copy { margin-top: 52px; }
-}
-
-.course-layout { display: grid; grid-template-columns: .92fr 1fr; align-items: center; gap: clamp(24px, 8vw, 115px); padding-block: clamp(48px, 7vw, 96px); }
-.course-logo { background: radial-gradient(ellipse at 30% 20%, #fafbfc, #ccd9e9); }
-.course-copy .kicker { color: #325782; }
-.course-copy .text { margin-top: 20px; }
-.hero-inner { min-height: clamp(565px, 51vw, 795px); }
-@media (max-width: 650px) {
-  .course-layout { grid-template-columns: 1fr; }
-  .course-logo { width: min(100%, 240px); }
-  .hero-inner { min-height: auto; }
-  .hero-copy { margin-top: 72px; }
-}
-
-.tracklist { grid-column: 1 / -1; order: 3; }
-#demeos, #univlada { row-gap: 32px; }
-.tracklist h3 { margin: 0 0 14px; font: 400 28px/1.2 var(--serif); }
-.tracklist ol {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
-  gap: 18px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.track {
-  min-width: 0;
-  padding: 12px;
-  border: 1px solid #e6bc794d;
-  border-radius: 12px;
-  background: #102647;
-}
-.track img { width: 100%; height: auto; border-radius: 6px; }
-.track h4 { margin: 10px 0 8px; font: 400 23px/1.2 var(--serif); }
-.track audio { display: block; width: 100%; }
-
-.release-carousel { grid-column: 1 / -1; order: 4; min-width: 0; }
-.release-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-.release-header h3 { margin: 0; font: 400 clamp(21px, 3vw, 28px)/1.2 var(--serif); }
-.release-header > div { display: flex; gap: 6px; }
-.release-header button { width: 44px; height: 44px; border: 1px solid #ffd38d; border-radius: 50%; color: #ffd38d; background: #102647; }
-.release-rail { display: flex; gap: 12px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; list-style: none; margin: 8px 0 0; padding: 6px 5px 12px; }
-.release-rail li { flex: 0 0 113px; scroll-snap-align: start; scroll-margin-left: 5px; }
-.release-rail a { display: block; font-size: .85rem; line-height: 1.3; text-underline-offset: 3px; }
-.release-rail img, .release-rail span { display: block; width: 113px; height: 113px; border: 1px solid #e6bc7966; border-radius: 7px; object-fit: cover; margin-bottom: 6px; background: #102647; }
-
-.release-rail a { display: flex; flex-direction: column; height: 100%; }
-.release-rail .release-listen {
-  width: auto;
-  height: auto;
-  margin: auto 0 0;
-  padding: 5px 8px;
-  color: #ffd38d;
-  border-radius: 6px;
-  text-align: center;
-}
-.release-rail a:hover .release-listen { color: #102647; background: #ffd38d; }
-
-.tracklist, .artist-copy { min-width: 0; }
-@media (max-width: 650px) {
-  .artist, .artist-reverse { grid-template-columns: minmax(0, 1fr); }
-}
-
-</style>
-  <style>
-.hero {
-  background: radial-gradient(ellipse at 86% 30%, #41678f, transparent 62%),
-              radial-gradient(ellipse at 0% 71%, #527dab, transparent 48%),
-              #102d54;
-}
-.hero::before {
-  inset: 4% auto 0 0;
-  width: min(23vw, 290px);
-  opacity: .8;
-  mix-blend-mode: normal;
-  mask-image: radial-gradient(ellipse at 20% 46%, black 28%, transparent 76%);
-}
-.hero .wrap { width: min(1480px, calc(100% - 72px)); }
-.hero-inner {
-  min-height: clamp(405px, 66svh, 620px);
-  align-items: stretch;
-  padding-block: clamp(20px, 4svh, 42px) 14px;
-}
-.hero-copy {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  width: 61%;
-  margin: 0;
-  padding-left: clamp(0px, 4vw, 72px);
-}
-.hero h1 {
-  font-size: clamp(34px, min(5.15vw, 9.4svh), 85px);
-  text-shadow: 0 2px 8px #112c53;
-}
-.hero .poem {
-  position: relative;
-  margin-top: auto;
-  padding: clamp(12px, 2svh, 24px) clamp(14px, 2vw, 30px);
-  width: min(100%, 680px);
-  border: 0;
-  background: none;
-  box-shadow: none;
-}
-.hero .poem blockquote {
-  font-size: clamp(17px, min(1.75vw, 3.2svh), 28px);
-  padding-bottom: 12px;
-}
-.hero .poem figcaption { margin-top: 0; }
-.hero .poem-sign { padding: 0; }
-.hero .poem figcaption .poem-sign img { order: 0; width: clamp(42px, 6vw, 96px); }
-.hero .poem-sign > span { font-size: clamp(16px, 1.5vw, 25px); }
-.hero .portrait {
-  inset: 0 calc(-1 * max(36px, (100vw - 1480px)/2)) 0 auto;
-  width: min(53vw, 850px);
-}
-.hero .portrait img {
-  object-fit: contain;
-  object-position: right bottom;
-  mask-image: linear-gradient(90deg, transparent 19%, #000 29%), linear-gradient(180deg, transparent 26%, #000 60%);
-  mask-composite: add;
-}
-.cover-links {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1fr);
-  gap: clamp(12px, 2.5vw, 40px);
-  padding-block: 4px 24px;
-}
-.cover-course { margin: 0; font-size: clamp(13px, 1.35vw, 21px); }
-.cover-course span { line-height: 1; margin-bottom: 6px; }
-.cover-artist > img { max-height: clamp(86px, 14svh, 138px); }
-@media (max-width: 940px) {
-  .cover-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .cover-course { grid-row: 2; grid-column: 1 / -1; }
-}
-@media (max-width: 650px) {
-  .hero .wrap { width: calc(100% - 36px); }
-  .hero-inner { padding-block: 0 14px; }
-  .hero-copy { width: 100%; padding: 0; }
-  .hero h1 { font-size: clamp(32px, 7.7vw, 49px); }
-    .hero .portrait { inset: auto; width: calc(100% + 36px); height: clamp(210px, 57vw, 340px); }
-  .hero .portrait img { object-position: center; }
-  .hero .poem blockquote { font-size: clamp(16px, 4.35vw, 24px); padding: 0; }
-  .cover-links { gap: 8px; }
-  .cover-artist > img { max-height: 91px; }
-}
-
-.header .brand { font-size: clamp(18px, 2vw, 25px); }
-.header .brand-mark { width: clamp(34px, 5vw, 58px); }
-
-.hero .portrait {
-  min-height: 0;
-  mask-image: linear-gradient(90deg, transparent, #000 8%);
-}
-.hero .portrait img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-@media (min-width: 651px) {
-  .hero .portrait {
-    width: min(53vw, calc(clamp(405px, 66svh, 620px) * 1.13846));
-    mask-image: linear-gradient(90deg, transparent, #000 8%), linear-gradient(180deg, #000 97%, transparent);
-    mask-composite: intersect;
-  }
-}
-
-.poem-ending {
-  display: inline-grid;
-  vertical-align: top;
-}
-.hero .poem-ending .poem-sign {
-  display: flex;
-  align-items: flex-end;
-  justify-content: flex-end;
-  gap: 5px;
-  margin-top: 3px;
-  padding-right: 3px;
-}
-.poem-ending .poem-sign img {
-  width: clamp(42px, 5vw, 72px);
-  height: auto;
-}
-
-.hero .portrait img { mask-image: none; }
-
-.hero .portrait img[src$="portrait-original.jpg"] {
-  object-position: center bottom;
-}
-
-</style>
-  <script>document.addEventListener("DOMContentLoaded", () => {
-const menu = document.querySelector('.menu-button');
-const navigation = document.querySelector('#navigation');
-
-function setMenu(open) {
-  menu.setAttribute('aria-expanded', String(open));
-  navigation.classList.toggle('open', open);
-}
-
-menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') === 'false'));
-navigation.addEventListener('click', (event) => {
-  const link = event.target.closest('a');
-  if (link && menu.getAttribute('aria-expanded') === 'true') {
-    const section = document.querySelector(link.hash);
-    section.tabIndex = -1;
-    section.focus({ preventScroll: true });
-    setMenu(false);
-  }
-});
-document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
-    setMenu(false);
-    menu.focus();
-  }
-});
-matchMedia('(max-width: 860px)').addEventListener('change', () => setMenu(false));
-
-const dialog = document.querySelector('#demo');
-const openDemo = document.querySelector('#open-demo');
-const form = document.querySelector('#demo-form');
-const email = document.querySelector('#demo-email');
-const error = document.querySelector('#email-error');
-const status = document.querySelector('#demo-status');
-
-function clearFeedback() {
-  error.textContent = '';
-  status.textContent = '';
-  email.removeAttribute('aria-invalid');
-}
-
-openDemo.addEventListener('click', () => dialog.showModal());
-function closeDemo() {
-  form.reset();
-  clearFeedback();
-  dialog.close();
-  openDemo.focus();
-}
-
-dialog.querySelector('.close').addEventListener('click', closeDemo);
-dialog.addEventListener('cancel', (event) => {
-  event.preventDefault();
-  closeDemo();
-});
-
-email.addEventListener('input', clearFeedback);
-form.addEventListener('submit', (event) => {
-  event.preventDefault();
-  clearFeedback();
-  if (!email.validity.valid) {
-    error.textContent = email.validity.valueMissing ? 'Введите тестовый email.' : 'Проверьте формат email.';
-    email.setAttribute('aria-invalid', 'true');
-    email.focus();
-    return;
-  }
-  status.textContent = 'Проверка пройдена. Данные не отправлены.';
-});
-
-
-const trackPlayers = document.querySelectorAll('.tracklist audio');
-trackPlayers.forEach((player) => {
-  player.addEventListener('play', () => {
-    trackPlayers.forEach((other) => {
-      if (other !== player) other.pause();
-    });
-  });
-});
-
-document.querySelectorAll('.release-carousel').forEach((carousel) => {
-  const rail = carousel.querySelector('.release-rail');
-  function move(direction) {
-    const end = rail.scrollWidth - rail.clientWidth;
-    const step = rail.children[1].offsetLeft - rail.children[0].offsetLeft;
-    const position = rail.scrollLeft;
-    const next = direction > 0 && position >= end - 2 ? 0
-      : direction < 0 && position <= 2 ? end : position + direction * step;
-    rail.scrollTo({ left: next, behavior: 'instant' });
-  }
-  carousel.querySelectorAll('button[data-step]').forEach((button) => {
-    button.addEventListener('click', () => move(Number(button.dataset.step)));
-  });
-});
-
-});</script>
+  <title>Формула притяжения. Коммуникации через творчество.</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="home.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#home">К содержанию</a>
   <header class="header">
     <div class="wrap bar">
-      <a class="brand" href="#home"><img class="brand-mark" src="media-2.svg" width="156" height="126" alt=""><span>Надежда Маренина<small>Автор песен · Продюсер · Наставник</small></span></a>
+      <a class="brand" href="#home"><img class="brand-mark" src="media-3.svg" width="156" height="126" alt=""><span>Надежда Маренина<small>Автор песен · Продюсер · Наставник</small></span></a>
       <button class="menu-button" type="button" aria-controls="navigation" aria-expanded="false">Меню <span aria-hidden="true">☰</span></button>
       <nav id="navigation" aria-label="Разделы сайта">
-        <a href="#home">Главная</a><a href="#about">Обо мне</a><a href="#demeos">DEMEOS</a><a href="#univlada">UniVlada</a><a href="#course">Курс</a><a href="#contacts">Контакты</a>
+        <a href="#home">Главная</a><a href="#about">Обо мне</a><a href="#course">Курс</a><a href="#promotion">Продвижение</a><a href="#contacts">Контакты</a><a class="gift-link" role="link" aria-disabled="true"><span class="gift-ribbon" aria-hidden="true"></span>ПОДАРОК</a>
       </nav>
     </div>
   </header>
@@ -626,19 +25,22 @@ document.querySelectorAll('.release-carousel').forEach((carousel) => {
     <section class="hero" id="home" aria-labelledby="title">
       <div class="wrap hero-inner">
         <div class="hero-copy">
-          <h1 id="title">Твоя песня с нуля</h1>
+          <h1 id="title">Формула притяжения.<span>Коммуникации через творчество.</span></h1>
           <figure class="poem">
             <blockquote>
-              Мой друг, раскрой талант, он точно есть,<br>
-              Пиши, твори, ты выражай себя.<br>
-              Переговоров внутренних не счесть,<br>
-              Вложи в стихи, окутая любя,<br>
-              Процессом творчества, что так влечёт<br>
-              И дней счастливых, <span class="poem-ending">им не виден счёт.<span class="poem-sign"><img src="media-3.svg" width="156" height="126" alt=""><span>М. Н.</span></span></span>
+              <span class="poem-writing-line" style="--line: 0"><span class="poem-writing-ink">Мой друг, раскрой талант, он точно есть,</span></span><br>
+              <span class="poem-writing-line" style="--line: 1"><span class="poem-writing-ink">Пиши, твори, ты выражай себя.</span></span><br>
+              <span class="poem-writing-line" style="--line: 2"><span class="poem-writing-ink">Переговоров внутренних не счесть,</span></span><br>
+              <span class="poem-writing-line" style="--line: 3"><span class="poem-writing-ink">Вложи в стихи, окутая любя,</span></span><br>
+              <span class="poem-writing-line" style="--line: 4"><span class="poem-writing-ink">Процессом творчества, что так влечёт</span></span><br>
+              <span class="poem-writing-line" style="--line: 5"><span class="poem-writing-ink">И дней счастливых, <span class="poem-ending">им не виден счёт.<span class="poem-sign"><img src="media-3.svg" width="156" height="126" alt=""><span>М. Н.</span></span></span></span></span>
             </blockquote>
+            <figcaption class="poem-footer">
+              <a class="button contact-metal poem-course" href="#course">Курс</a>
+            </figcaption>
           </figure>
         </div>
-        <div class="portrait"><img src="media-4.png" alt="Надежда Маренина"></div>
+        <div class="portrait"><img src="portrait-original-studio.png" width="1337" height="1176" alt="Надежда Маренина"></div>
       </div>
       <div class="wrap cover-links">
         <a class="cover-artist" href="#demeos" aria-label="К DEMEOS">
@@ -655,14 +57,258 @@ document.querySelectorAll('.release-carousel').forEach((carousel) => {
       </div>
     </section>
 
-    <section class="about light" id="about" aria-labelledby="about-title">
+    <section class="anthem" id="anthem" aria-labelledby="anthem-title">
+      <div class="wrap anthem-layout">
+        <div class="anthem-media">
+          <img src="anthem-cover.jpg" width="3000" height="3000" alt="Обложка песни «В творчестве взлетай»" loading="lazy">
+          <audio controlslist="nodownload" id="anthem-player" controls preload="none" aria-labelledby="anthem-title" src="anthem.mp3"></audio>
+        </div>
+        <div class="anthem-copy">
+          <h2 id="anthem-title">В творчестве взлетай</h2>
+          <div class="anthem-lyrics" tabindex="0" aria-label="Текст песни">
+            <p data-start="13.1"><span data-word-start="13.100">Мы</span> <span data-word-start="13.633">здесь,</span> <span data-word-start="14.167">со</span> <span data-word-start="14.700">мной</span> <span data-word-start="15.233">пора</span> <span data-word-start="15.767">взлетать</span></p>
+            <p data-start="16.3"><span data-word-start="16.300">В</span> <span data-word-start="17.100">порыве</span> <span data-word-start="17.900">творчества</span> <span data-word-start="18.700">безумства.</span></p>
+            <p data-start="19.5"><span data-word-start="19.500">Нас</span> <span data-word-start="20.140">в</span> <span data-word-start="20.780">марафоне</span> <span data-word-start="21.420">не</span> <span data-word-start="22.060">догнать,</span></p>
+            <p data-start="22.7"><span data-word-start="22.700">И</span> <span data-word-start="23.157">мы</span> <span data-word-start="23.614">с</span> <span data-word-start="24.071">тобой</span> <span data-word-start="24.529">—</span> <span data-word-start="24.986">дитя</span> <span data-word-start="25.443">искусства.</span></p>
+            <p data-start="25.9"><span data-word-start="25.900">Вплетая</span> <span data-word-start="26.840">в</span> <span data-word-start="27.405">косы</span> <span data-word-start="27.970">чувства</span> <span data-word-start="28.535">рифмы,</span></p>
+            <p data-start="29.1"><span data-word-start="29.100">Творим,</span> <span data-word-start="29.790">рисуя</span> <span data-word-start="30.480">и</span> <span data-word-start="30.940">любя,</span></p>
+            <p data-start="32.18"><span data-word-start="32.180">Как</span> <span data-word-start="32.990">сочетания</span> <span data-word-start="33.800">в</span> <span data-word-start="34.500">молитвах,</span></p>
+            <p data-start="35.74"><span data-word-start="35.740">И</span> <span data-word-start="35.947">боль,</span> <span data-word-start="36.153">и</span> <span data-word-start="36.360">радость</span> <span data-word-start="37.020">превзойдя.</span></p>
+            <p data-start="39"><span data-word-start="39.000">Пиши</span> <span data-word-start="39.460">со</span> <span data-word-start="39.660">мной,</span> <span data-word-start="39.940">о</span> <span data-word-start="40.200">чём</span> <span data-word-start="40.500">мечтаешь,</span></p>
+            <p data-start="42.24"><span data-word-start="42.240">Пути,</span> <span data-word-start="42.680">дороги</span> <span data-word-start="43.460">выбирай.</span></p>
+            <p data-start="45.6"><span data-word-start="45.600">Желания</span> <span data-word-start="46.140">свои</span> <span data-word-start="46.740">ты</span> <span data-word-start="47.320">знаешь,</span></p>
+            <p data-start="48.68"><span data-word-start="48.680">Ты</span> <span data-word-start="48.940">выражай</span> <span data-word-start="49.680">себя,</span> <span data-word-start="50.200">взлетай!</span></p>
+            <p data-start="51.94"><span data-word-start="51.940">В</span> <span data-word-start="52.080">потоке</span> <span data-word-start="52.520">творчества</span> <span data-word-start="53.360">попробуй</span></p>
+            <p data-start="55.1"><span data-word-start="55.100">Свою</span> <span data-word-start="55.520">ты</span> <span data-word-start="55.740">самость</span> <span data-word-start="56.280">превзойти,</span></p>
+            <p data-start="57.67"><span data-word-start="57.670">Внедряя</span> <span data-word-start="59.060">интеллекта</span> <span data-word-start="60.050">волны,</span></p>
+            <p data-start="61.04"><span data-word-start="61.040">Создай,</span> <span data-word-start="61.640">мечтай,</span> <span data-word-start="62.620">твори,</span> <span data-word-start="63.300">люби!</span></p>
+            <div class="anthem-verse-gap" aria-hidden="true"></div>
+            <p data-start="66.94"><span data-word-start="66.940">Пиши,</span> <span data-word-start="67.890">твори,</span> <span data-word-start="68.840">люби,</span> <span data-word-start="69.790">мечтай,</span></p>
+            <p data-start="70.74"><span data-word-start="70.740">Ты</span> <span data-word-start="70.920">в</span> <span data-word-start="71.060">творчестве</span> <span data-word-start="71.880">со</span> <span data-word-start="72.300">мной</span> <span data-word-start="72.820">взлетай!</span></p>
+            <p data-start="73.94"><span data-word-start="73.940">Преград</span> <span data-word-start="74.540">не</span> <span data-word-start="74.900">вижу</span> <span data-word-start="75.440">на</span> <span data-word-start="76.080">пути,</span></p>
+            <p data-start="77.1"><span data-word-start="77.100">Люби</span> <span data-word-start="78.200">по-прежнему,</span> <span data-word-start="79.300">люби.</span></p>
+            <p data-start="80.4"><span data-word-start="80.400">Да,</span> <span data-word-start="81.020">уникальны</span> <span data-word-start="81.640">мы</span> <span data-word-start="82.260">с</span> <span data-word-start="82.880">тобой,</span></p>
+            <p data-start="83.5"><span data-word-start="83.500">Ты</span> <span data-word-start="83.680">мой</span> <span data-word-start="84.770">по-прежнему</span> <span data-word-start="85.860">герой.</span></p>
+            <p data-start="86.5"><span data-word-start="86.500">Взлетай,</span> <span data-word-start="87.560">всё</span> <span data-word-start="87.720">выше</span> <span data-word-start="88.220">ты</span> <span data-word-start="89.160">взлетай</span></p>
+            <p data-start="90.04"><span data-word-start="90.040">И</span> <span data-word-start="90.280">целей</span> <span data-word-start="90.840">в</span> <span data-word-start="90.960">жизни</span> <span data-word-start="91.480">достигай!</span></p>
+            <div class="anthem-verse-gap" aria-hidden="true"></div>
+            <p data-start="95.7"><span data-word-start="95.700">Твори</span> <span data-word-start="97.300">со</span> <span data-word-start="97.500">мной</span> <span data-word-start="98.040">ты</span> <span data-word-start="98.100">в</span> <span data-word-start="98.220">ярких</span> <span data-word-start="98.760">красках,</span></p>
+            <p data-start="100"><span data-word-start="100.000">Тусклые</span> <span data-word-start="100.680">нам</span> <span data-word-start="101.160">не</span> <span data-word-start="101.740">нужны.</span></p>
+            <p data-start="103.1"><span data-word-start="103.100">Раскрой</span> <span data-word-start="103.720">себя,</span> <span data-word-start="104.440">не</span> <span data-word-start="105.093">нужно</span> <span data-word-start="105.747">масок,</span></p>
+            <p data-start="106.4"><span data-word-start="106.400">Создатель</span> <span data-word-start="106.760">ты</span> <span data-word-start="107.520">своей</span> <span data-word-start="107.740">мечты.</span></p>
+            <p data-start="109.2"><span data-word-start="109.200">Реализуй,</span> <span data-word-start="109.740">что</span> <span data-word-start="110.280">так</span> <span data-word-start="110.620">давно</span> <span data-word-start="111.710">задумал,</span></p>
+            <p data-start="112.8"><span data-word-start="112.800">Ты</span> <span data-word-start="113.080">в</span> <span data-word-start="113.160">состоянии</span> <span data-word-start="114.530">удивлять.</span></p>
+            <p data-start="115.9"><span data-word-start="115.900">Ты</span> <span data-word-start="116.300">как</span> <span data-word-start="116.970">свирепый</span> <span data-word-start="117.640">бурый</span> <span data-word-start="118.670">буйвол,</span></p>
+            <p data-start="119.7"><span data-word-start="119.700">Настырным</span> <span data-word-start="119.990">будь,</span> <span data-word-start="120.280">пора</span> <span data-word-start="120.880">свершать.</span></p>
+            <p data-start="122.9"><span data-word-start="122.900">И</span> <span data-word-start="123.650">покорять</span> <span data-word-start="124.400">свои</span> <span data-word-start="125.150">преграды,</span></p>
+            <p data-start="125.9"><span data-word-start="125.900">Источник</span> <span data-word-start="126.280">силы</span> <span data-word-start="127.540">воссоздай</span></p>
+            <p data-start="128.8"><span data-word-start="128.800">И</span> <span data-word-start="129.310">забирай</span> <span data-word-start="129.820">свои</span> <span data-word-start="131.010">награды,</span></p>
+            <p data-start="132.2"><span data-word-start="132.200">В</span> <span data-word-start="132.687">порыве</span> <span data-word-start="133.173">творчества</span> <span data-word-start="133.660">взлетай!</span></p>
+            <p data-start="135.2"><span data-word-start="135.200">Те,</span> <span data-word-start="135.500">кто</span> <span data-word-start="135.740">не</span> <span data-word-start="135.880">с</span> <span data-word-start="136.020">нами,</span> <span data-word-start="136.140">—</span> <span data-word-start="136.260">им</span> <span data-word-start="137.080">поможем,</span></p>
+            <p data-start="138.9"><span data-word-start="138.900">Чтоб</span> <span data-word-start="138.940">с</span> <span data-word-start="138.980">нами</span> <span data-word-start="139.020">были</span> <span data-word-start="139.520">на</span> <span data-word-start="140.140">пути.</span></p>
+            <p data-start="141.9"><span data-word-start="141.900">Мы</span> <span data-word-start="142.290">создаём</span> <span data-word-start="142.680">и</span> <span data-word-start="143.100">созерцаем</span></p>
+            <p data-start="145.1"><span data-word-start="145.100">В</span> <span data-word-start="145.533">надежде,</span> <span data-word-start="145.967">вере</span> <span data-word-start="146.400">и</span> <span data-word-start="146.620">любви.</span></p>
+            <div class="anthem-verse-gap" aria-hidden="true"></div>
+            <p data-start="148.9"><span data-word-start="148.900">Пиши,</span> <span data-word-start="149.667">твори,</span> <span data-word-start="150.433">люби,</span> <span data-word-start="151.200">мечтай,</span></p>
+            <p data-start="152.42"><span data-word-start="152.420">Ты</span> <span data-word-start="152.540">в</span> <span data-word-start="152.700">творчестве</span> <span data-word-start="153.500">со</span> <span data-word-start="153.920">мной</span> <span data-word-start="154.400">взлетай!</span></p>
+            <p data-start="155.11"><span data-word-start="155.110">Преград</span> <span data-word-start="155.820">не</span> <span data-word-start="156.530">вижу</span> <span data-word-start="157.240">на</span> <span data-word-start="157.720">пути,</span></p>
+            <p data-start="158.47"><span data-word-start="158.470">Люби</span> <span data-word-start="159.720">по-прежнему,</span> <span data-word-start="160.970">люби.</span></p>
+            <p data-start="162.22"><span data-word-start="162.220">Да,</span> <span data-word-start="162.820">уникальны</span> <span data-word-start="163.420">мы</span> <span data-word-start="163.920">с</span> <span data-word-start="164.220">тобой,</span></p>
+            <p data-start="165.22"><span data-word-start="165.220">Ты</span> <span data-word-start="165.360">мой</span> <span data-word-start="166.190">по-прежнему</span> <span data-word-start="167.020">герой.</span></p>
+            <p data-start="168.14"><span data-word-start="168.140">Взлетай,</span> <span data-word-start="168.960">всё</span> <span data-word-start="169.340">выше</span> <span data-word-start="170.240">ты</span> <span data-word-start="170.400">взлетай</span></p>
+            <p data-start="171.6"><span data-word-start="171.600">И</span> <span data-word-start="171.880">целей</span> <span data-word-start="172.420">в</span> <span data-word-start="172.980">жизни</span> <span data-word-start="173.100">достигай!</span></p>
+            <div class="anthem-verse-gap" aria-hidden="true"></div>
+            <p data-start="186.5"><span data-word-start="186.500">Пиши,</span> <span data-word-start="187.545">твори,</span> <span data-word-start="188.590">люби,</span> <span data-word-start="189.635">мечтай,</span></p>
+            <p data-start="190.68"><span data-word-start="190.680">Ты</span> <span data-word-start="190.960">в</span> <span data-word-start="191.120">творчестве</span> <span data-word-start="191.920">со</span> <span data-word-start="192.300">мной</span> <span data-word-start="192.800">взлетай!</span></p>
+            <p data-start="193.8"><span data-word-start="193.800">Преград</span> <span data-word-start="194.800">не</span> <span data-word-start="194.960">вижу</span> <span data-word-start="195.460">на</span> <span data-word-start="196.120">пути,</span></p>
+            <p data-start="196.88"><span data-word-start="196.880">Люби</span> <span data-word-start="198.120">по-прежнему,</span> <span data-word-start="199.360">люби.</span></p>
+            <p data-start="200.6"><span data-word-start="200.600">Да,</span> <span data-word-start="201.167">уникальны</span> <span data-word-start="201.733">мы</span> <span data-word-start="202.300">с</span> <span data-word-start="202.620">тобой,</span></p>
+            <p data-start="203.64"><span data-word-start="203.640">Ты</span> <span data-word-start="203.780">мой</span> <span data-word-start="204.610">по-прежнему</span> <span data-word-start="205.440">герой.</span></p>
+            <p data-start="206.76"><span data-word-start="206.760">Взлетай,</span> <span data-word-start="207.580">всё</span> <span data-word-start="207.740">выше</span> <span data-word-start="208.240">ты</span> <span data-word-start="208.780">взлетай</span></p>
+            <p data-start="210.2"><span data-word-start="210.200">И</span> <span data-word-start="210.300">целей</span> <span data-word-start="210.740">в</span> <span data-word-start="210.940">жизни</span> <span data-word-start="211.540">достигай!</span></p>
+            <div class="anthem-verse-gap" aria-hidden="true"></div>
+            <p data-start="217.8"><span data-word-start="217.800">Ты</span> <span data-word-start="219.780">в</span> <span data-word-start="219.920">творчестве</span> <span data-word-start="220.760">со</span> <span data-word-start="221.180">мной</span> <span data-word-start="221.460">взлетай,</span> <span data-word-start="221.740">взлетай,</span> <span data-word-start="222.020">взлетай!</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="anthem evening" id="evening" aria-labelledby="evening-title">
+      <div class="wrap">
+        <h2 id="evening-title">Один текст — два выражения стиха и песни</h2>
+        <div class="evening-players">
+          <p class="evening-recording">
+            <strong id="evening-poem-label">Слушать стих</strong>
+            <audio controlslist="nodownload" controls preload="none" aria-labelledby="evening-poem-label" src="nash-vecher-poem.mp3"></audio>
+          </p>
+          <p class="evening-recording">
+            <strong id="evening-song-label">Слушать песню</strong>
+            <audio controlslist="nodownload" controls preload="none" aria-labelledby="evening-song-label" src="media-26.mp3"></audio>
+          </p>
+        </div>
+        <div class="anthem-layout">
+          <div class="anthem-media">
+            <img src="nash-vecher-player.webp" width="1440" height="1440" alt="Обложка «Наш вечер»" loading="lazy">
+          </div>
+          <div class="anthem-copy">
+            <h3 id="evening-lyrics-title">Наш вечер</h3>
+            <div class="anthem-lyrics" tabindex="0" role="region" aria-labelledby="evening-lyrics-title">
+              <p data-start="1.84" data-end="4.5" data-song-start="14.76" data-song-end="19.2"><span data-word-start="1.84" data-song-word-start="14.76">Когда-то</span> <span data-word-start="2.82" data-song-word-start="17.04">я</span> <span data-word-start="2.94" data-song-word-start="17.26">после</span> <span data-word-start="3.28" data-song-word-start="17.64">обыденного</span> <span data-word-start="3.88" data-song-word-start="18.66">дня</span></p>
+              <p data-start="5.82" data-end="7.7" data-song-start="19.24" data-song-end="22.8"><span data-word-start="5.82" data-song-word-start="19.24">Тебя</span> <span data-word-start="6.14" data-song-word-start="20.28">в</span> <span data-word-start="6.26" data-song-word-start="20.38">свои</span> <span data-word-start="6.5" data-song-word-start="20.66">объятия</span> <span data-word-start="6.92" data-song-word-start="21.74">приму.</span></p>
+              <p data-start="9.18" data-end="12.2" data-song-start="23.1" data-song-end="27.1"><span data-word-start="9.18" data-song-word-start="23.1">Готовлю</span> <span data-word-start="9.98" data-song-word-start="23.94">вкусный</span> <span data-word-start="10.5" data-song-word-start="24.56">ужин</span> <span data-word-start="10.92" data-song-word-start="25.16">и,</span> <span data-word-start="11.12" data-song-word-start="25.52">грусти</span> <span data-word-start="11.52" data-song-word-start="25.98">не</span> <span data-word-start="11.72" data-song-word-start="26.28">тая,</span></p>
+              <p data-start="13.7" data-end="16.65" data-song-start="27.36" data-song-end="30.2"><span data-word-start="13.7" data-song-word-start="27.36">Скажу:</span> <span data-word-start="14.94" data-song-word-start="27.72">«Весь</span> <span data-word-start="15.26" data-song-word-start="28.08">день</span> <span data-word-start="15.58" data-song-word-start="28.4">ждала</span> <span data-word-start="16" data-song-word-start="29.24">тебя…»</span></p>
+              <p data-start="18.86" data-end="20.8" data-song-start="31.9" data-song-end="34.8"><span data-word-start="18.86" data-song-word-start="31.9">Конечно,</span> <span data-word-start="19.74" data-song-word-start="32.52">на</span> <span data-word-start="19.76" data-song-word-start="32.8">работу</span> <span data-word-start="20.06" data-song-word-start="33.38">отвлекалась,</span></p>
+              <p data-start="20.84" data-end="23.55" data-song-start="35.28" data-song-end="38.6"><span data-word-start="20.84" data-song-word-start="35.28">На</span> <span data-word-start="21.94" data-song-word-start="35.5">тех</span> <span data-word-start="22.14" data-song-word-start="35.78">людей,</span> <span data-word-start="22.66" data-song-word-start="36.16">которым</span> <span data-word-start="22.98" data-song-word-start="37.1">дам</span> <span data-word-start="23.22" data-song-word-start="37.48">совет.</span></p>
+              <p data-start="23.56" data-end="26.9" data-song-start="39.38" data-song-end="42.8"><span data-word-start="23.56" data-song-word-start="39.38">И</span> <span data-word-start="25.14" data-song-word-start="39.54">разных</span> <span data-word-start="25.46" data-song-word-start="39.9">дел</span> <span data-word-start="25.62" data-song-word-start="40.26">своих</span> <span data-word-start="25.96" data-song-word-start="40.74">рукой</span> <span data-word-start="26.36" data-song-word-start="41.56">касалась,</span></p>
+              <p data-start="28.18" data-end="30.2" data-song-start="43.38" data-song-end="46.5"><span data-word-start="28.18" data-song-word-start="43.38">Они</span> <span data-word-start="28.62" data-song-word-start="43.7">все</span> <span data-word-start="28.84" data-song-word-start="44">ждут</span> <span data-word-start="29.16" data-song-word-start="44.5">моих</span> <span data-word-start="29.46" data-song-word-start="45.42">побед.</span></p>
+              <div class="anthem-verse-gap" aria-hidden="true"></div>
+              <p data-song-start="47.74" data-song-end="51.8"><span data-song-word-start="47.74">Не</span> <span data-song-word-start="49.02">будет</span> <span data-song-word-start="49.38">больше</span> <span data-song-word-start="49.94">вечер</span> <span data-song-word-start="50.62">одиноким,</span></p>
+              <p data-song-start="51.92" data-song-end="56.15"><span data-song-word-start="51.92">Не</span> <span data-song-word-start="53.04">будет</span> <span data-song-word-start="53.46">осень</span> <span data-song-word-start="54.02">больше</span> <span data-song-word-start="54.4">хмурить</span> <span data-song-word-start="55.04">брови.</span></p>
+              <p data-song-start="56.32" data-song-end="60.3"><span data-song-word-start="56.32">Не</span> <span data-song-word-start="57.02">будет</span> <span data-song-word-start="57.5">одиночество</span> <span data-song-word-start="58.72">жестоким,</span></p>
+              <p data-song-start="60.7" data-song-end="67.8"><span data-song-word-start="60.7">Не</span> <span data-song-word-start="61.02">будет</span> <span data-song-word-start="61.46">больше</span> <span data-song-word-start="61.96">одинокой</span> <span data-song-word-start="63.06">боли.</span></p>
+              <div class="anthem-verse-gap" aria-hidden="true"></div>
+              <p data-start="33.72" data-end="36.49" data-song-start="67.82" data-song-end="71.6"><span data-word-start="33.72" data-song-word-start="67.82">Прекрасно</span> <span data-word-start="34.58" data-song-word-start="68.54">вечерами</span> <span data-word-start="35.18" data-song-word-start="69.86">слияние</span> <span data-word-start="35.9" data-song-word-start="70.54">сердец,</span></p>
+              <p data-start="36.5" data-end="40.65" data-song-start="71.66" data-song-end="75.4"><span data-word-start="36.5" data-song-word-start="71.66">Есть</span> <span data-word-start="37.66" data-song-word-start="71.94">время</span> <span data-word-start="38" data-song-word-start="72.36">друг</span> <span data-word-start="38.4" data-song-word-start="72.72">для</span> <span data-word-start="38.56" data-song-word-start="72.98">друга,</span> <span data-word-start="38.94" data-song-word-start="73.48">и</span> <span data-word-start="39.6" data-song-word-start="73.98">все</span> <span data-word-start="39.82" data-song-word-start="74.26">дела</span> <span data-word-start="40.08" data-song-word-start="74.68">уснули.</span></p>
+              <p data-start="41.26" data-end="44.43" data-song-start="75.54" data-song-end="79.55"><span data-word-start="41.26" data-song-word-start="75.54">И</span> <span data-word-start="42.14" data-song-word-start="75.98">суетному</span> <span data-word-start="42.8" data-song-word-start="76.76">дню</span> <span data-word-start="43.04" data-song-word-start="77.88">предложенный</span> <span data-word-start="43.88" data-song-word-start="78.58">конец,</span></p>
+              <p data-start="45.12" data-end="48.5" data-song-start="79.62" data-song-end="83.8"><span data-word-start="45.12" data-song-word-start="79.62">Уставшие</span> <span data-word-start="45.7" data-song-word-start="80.68">глаза</span> <span data-word-start="47.66" data-song-word-start="81.68">и</span> <span data-word-start="47.7" data-song-word-start="82.5">мы</span> <span data-word-start="47.82" data-song-word-start="82.72">сомкнули.</span></p>
+              <p data-start="50.34" data-end="54.35" data-song-start="83.88" data-song-end="87.85"><span data-word-start="50.34" data-song-word-start="83.88">Сомкнули</span> <span data-word-start="51.46" data-song-word-start="84.54">от</span> <span data-word-start="51.6" data-song-word-start="84.84">касанья</span> <span data-word-start="52.1" data-song-word-start="85.42">губ,</span> <span data-word-start="53.14" data-song-word-start="85.98">касание</span> <span data-word-start="53.72" data-song-word-start="86.52">телами,</span></p>
+              <p data-start="55.22" data-end="58.5" data-song-start="88.02" data-song-end="91.85"><span data-word-start="55.22" data-song-word-start="88.02">И</span> <span data-word-start="55.62" data-song-word-start="88.06">голова</span> <span data-word-start="55.9" data-song-word-start="88.68">кружится,</span> <span data-word-start="57" data-song-word-start="89.64">течёт</span> <span data-word-start="57.42" data-song-word-start="90.3">по</span> <span data-word-start="57.67" data-song-word-start="90.46">жилам</span> <span data-word-start="58" data-song-word-start="91.04">кровь.</span></p>
+              <p data-start="59.44" data-end="62.23" data-song-start="91.96" data-song-end="95.85"><span data-word-start="59.44" data-song-word-start="91.96">Дыханье</span> <span data-word-start="60.02" data-song-word-start="92.54">чаще —</span> <span data-word-start="60.58" data-song-word-start="93.44">не</span> <span data-word-start="61.28" data-song-word-start="94.04">описать</span> <span data-word-start="61.72" data-song-word-start="94.76">словами,</span></p>
+              <p data-start="63.34" data-end="66.95" data-song-start="95.94" data-song-end="100.3"><span data-word-start="63.34" data-song-word-start="95.94">В</span> <span data-word-start="63.6" data-song-word-start="95.98">уютном</span> <span data-word-start="63.92" data-song-word-start="96.52">доме</span> <span data-word-start="65.24" data-song-word-start="97.02">здесь</span> <span data-word-start="65.36" data-song-word-start="97.8">теперь</span> <span data-word-start="65.76" data-song-word-start="98.18">живёт</span> <span data-word-start="66.22" data-song-word-start="98.8">любовь.</span></p>
+              <p data-start="70.6" data-end="73.17" data-song-start="100.62" data-song-end="104.7"><span data-word-start="70.6" data-song-word-start="100.62">Такая</span> <span data-word-start="71.56" data-song-word-start="101.24">настоящая,</span> <span data-word-start="72.3" data-song-word-start="102.74">без</span> <span data-word-start="72.55" data-song-word-start="103.22">масок,</span></p>
+              <p data-start="73.18" data-end="76.25" data-song-start="105.18" data-song-end="108.6"><span data-word-start="73.18" data-song-word-start="105.18">Без</span> <span data-word-start="74.38" data-song-word-start="105.58">доказательств</span> <span data-word-start="75.26" data-song-word-start="106.62">и</span> <span data-word-start="75.52" data-song-word-start="106.82">без</span> <span data-word-start="75.66" data-song-word-start="107.02">лжи.</span></p>
+              <p data-start="77.4" data-end="79.2" data-song-start="109.2" data-song-end="111.95"><span data-word-start="77.4" data-song-word-start="109.2">И</span> <span data-word-start="77.68" data-song-word-start="109.5">мы</span> <span data-word-start="77.78" data-song-word-start="109.76">добавим</span> <span data-word-start="78.26" data-song-word-start="110.56">ярких</span> <span data-word-start="78.72" data-song-word-start="111.02">красок,</span></p>
+              <p data-start="80.72" data-end="83.45" data-song-start="111.98" data-song-end="115.9"><span data-word-start="80.72" data-song-word-start="111.98">И</span> <span data-word-start="80.9" data-song-word-start="112.08">будем</span> <span data-word-start="81.18" data-song-word-start="112.54">мы</span> <span data-word-start="81.48" data-song-word-start="113.12">друг</span> <span data-word-start="82.48" data-song-word-start="113.52">другом</span> <span data-word-start="82.78" data-song-word-start="114.12">дорожить.</span></p>
+              <div class="anthem-verse-gap" aria-hidden="true"></div>
+              <p data-start="85.38" data-end="88.15" data-song-start="116.96" data-song-end="122.2"><span data-word-start="85.38" data-song-word-start="116.96">Не</span> <span data-word-start="86.48" data-song-word-start="118.12">будет</span> <span data-word-start="86.7" data-song-word-start="119.28">больше</span> <span data-word-start="87.12" data-song-word-start="119.96">вечер</span> <span data-word-start="87.56" data-song-word-start="120.64">одиноким,</span></p>
+              <p data-start="88.82" data-end="92.2" data-song-start="122.58" data-song-end="126.3"><span data-word-start="88.82" data-song-word-start="122.58">Не</span> <span data-word-start="89.92" data-song-word-start="123.02">будет</span> <span data-word-start="90.12" data-song-word-start="123.44">осень</span> <span data-word-start="90.54" data-song-word-start="124.02">больше</span> <span data-word-start="91.12" data-song-word-start="124.42">хмурить</span> <span data-word-start="91.66" data-song-word-start="125.04">брови.</span></p>
+              <p data-start="93.86" data-end="95.9" data-song-start="126.46" data-song-end="130.4"><span data-word-start="93.86" data-song-word-start="126.46">Не</span> <span data-word-start="94.14" data-song-word-start="127.02">будет</span> <span data-word-start="94.38" data-song-word-start="127.5">одиночество</span> <span data-word-start="95.14" data-song-word-start="128.74">жестоким,</span></p>
+              <p data-start="96.54" data-end="103.55" data-song-start="130.7" data-song-end="134.55"><span data-word-start="96.54" data-song-word-start="130.7">Не</span> <span data-word-start="98.18" data-song-word-start="131.02">будет</span> <span data-word-start="98.42" data-song-word-start="131.48">больше</span> <span data-word-start="100.38" data-song-word-start="131.98">одинокой</span> <span data-word-start="102.86" data-song-word-start="133">боли.</span></p>
+              <div class="anthem-verse-gap" aria-hidden="true"></div>
+              <p data-song-start="134.66" data-song-end="138.55"><span data-song-word-start="134.66">Не</span> <span data-song-word-start="135.04">будет</span> <span data-song-word-start="135.48">больше</span> <span data-song-word-start="135.94">вечер</span> <span data-song-word-start="136.6">одиноким,</span></p>
+              <p data-song-start="138.64" data-song-end="142.25"><span data-song-word-start="138.64">Не</span> <span data-song-word-start="139.04">будет</span> <span data-song-word-start="139.46">осень</span> <span data-song-word-start="140">больше</span> <span data-song-word-start="140.42">хмурить</span> <span data-song-word-start="141.08">брови.</span></p>
+              <p data-song-start="142.4" data-song-end="146.6"><span data-song-word-start="142.4">Не</span> <span data-song-word-start="143.06">будет</span> <span data-song-word-start="143.46">одиночество</span> <span data-song-word-start="144.76">жестоким,</span></p>
+              <p data-song-start="146.9" data-song-end="151"><span data-song-word-start="146.9">Не</span> <span data-song-word-start="147.02">будет</span> <span data-song-word-start="147.48">больше</span> <span data-song-word-start="147.96">одинокой</span> <span data-song-word-start="148.96">боли.</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="about" aria-labelledby="about-title">
       <div class="wrap editorial">
         <div><p class="kicker">Обо мне</p><h2 id="about-title">Надежда<br>Маренина</h2><img class="about-mark" src="media-7.png" width="141" height="72" alt="Н. М."></div>
         <div class="text">
-          <p>Я выражаю себя через стихи и песни. В них возвращаюсь к тому, что важно для меня: к любви, выбору и поиску опоры, когда жизнь меняется.</p>
-          <p>Я люблю получать удовольствие не только от результата, но и от процесса. Поэтому сегодня я выбираю творчество и самовыражение.</p>
-          <p>Мне интересно, как из обычного разговора, воспоминания или чувства рождается строчка. Иногда она остаётся стихотворением, а иногда просит мелодии и становится песней или романсом.</p>
-          <p>DEMEOS и UniVlada позволяют мне рассказывать истории с двух сторон. DEMEOS говорит от лица мужчины, UniVlada — от лица женщины.</p>
+            <h3 class="reading-heading">Давайте познакомимся!</h3>
+            <p>Приветствую вас! Меня зовут <strong>Надежда Маренина</strong>.</p>
+            <p>Я автор стихов, песен и романсов, продюсер, наставник, предприниматель и просто творческая, любознательная личность, влюблённая в жизнь и процесс создания нового.</p>
+            <p>Мне всегда интересно открывать для себя новые возможности, погружаться в увлекательные процессы, приобретать знания и делиться ими с окружающими.</p>
+            <p>Я та, с которой интересно. И уж точно не скучно!</p>
+            <details class="editorial-reading">
+              <summary class="button contact-metal">Читать продолжение</summary>
+              <div>
+                <h4 class="reading-heading"><span aria-hidden="true">🎭</span> Когда судьба возвращает к мечте</h4>
+                <p>Ещё с детского сада я проявляла себя на сцене, и мне всегда доверяли играть главные роли. Я любила перевоплощаться, фантазировать и мечтала стать режиссёром.</p>
+                <p>Мне хотелось создавать что-то необыкновенное, воплощать свои идеи и делиться ими с людьми.</p>
+                <p>По профессии я модельер-конструктор. Создавать, сочетать, фантазировать, видеть прекрасное в деталях — всё это давно стало частью моей жизни.</p>
+                <p>Когда-то судьба увела меня по другому пути, но сегодня удивительным образом возвращает к моей детской мечте.</p>
+                <p>И знаете, как интересно наблюдать за этим возвращением!</p>
+                <h4 class="reading-heading"><span aria-hidden="true">🎼</span> Мой мир творчества</h4>
+                <p>Я давно пишу стихи. И не всегда это порыв чувств или внезапное вдохновение. Иногда мне просто хочется сесть, поработать с рифмой, поиграть со словами, создать интересные сочетания и посмотреть, во что всё это превратится.</p>
+                <p>Сам процесс приносит мне огромное удовольствие.</p>
+                <p>Многое в этом мире я воспринимаю через ассоциации, метафоры и образы. Включаю воображение, погружаюсь в свои мысли и позволяю им обрести поэтическую форму.</p>
+                <p>Сегодня я пишу стихи, песни, романсы и рассказы. Что чувствую, что переживаю, что замечаю в окружающем мире — то и превращаю в творчество.</p>
+                <p>За полтора года моего активного музыкального творчества:</p>
+                <p>🎵 Написано более 60 песен.</p>
+                <p>🎧 45 песен выпущены на музыкальных площадках.</p>
+                <p>🎙️ Созданы два авторских музыкальных проекта — DEMEOS и UniVlada.</p>
+                <p>И это ещё без учёта детских песен, для которых я планирую разработать отдельный обучающий курс.</p>
+                <p>На протяжении всего этого времени мои песни слушали друзья, знакомые, коллеги. Они давали мне обратную связь, делились своими эмоциями, и мои произведения становились лучше.</p>
+                <p>Особенно ценно для меня, когда человек говорит, что моя песня затронула его душу, вызвала воспоминания или даже слёзы. Значит, мне удалось передать эмоцию.</p>
+                <h4 class="reading-heading"><span aria-hidden="true">❤️</span> Не наблюдать за жизнью, а проживать её</h4>
+                <p>Я счастливая мама двоих успешных детей.</p>
+                <p>В детстве у меня не было возможности получить музыкальное образование, поэтому я решила дать его своим детям. И у меня получилось!</p>
+                <p>Мои дети окончили музыкальную школу с отличием, владеют несколькими музыкальными инструментами и создают собственную музыку.</p>
+                <p>Наблюдая за ними и за собой, я убедилась, что не только врождённый талант определяет наши возможности.</p>
+                <p>Большое желание, усидчивость, настойчивость, любознательность и стремление проявляться способны привести к удивительным результатам.</p>
+                <p>Моя цель — быть героиней собственного романа. Не наблюдать за интересной чужой жизнью, а проживать свою!</p>
+                <p>Мне хочется наполняться знаниями, эмоциями, впечатлениями и делиться этим с окружающими. Ведь, как говорится, от избытка сердца говорят уста.</p>
+                <h4 class="reading-heading"><span aria-hidden="true">✦</span> Человек + искусственный интеллект</h4>
+                <p>Мир технологий летит со скоростью ракеты, и мне хочется быть не просто наблюдателем, а активным участником этих перемен.</p>
+                <p>Сегодня искусственный интеллект даёт нам невероятные возможности для реализации собственных идей.</p>
+                <p>Я самостоятельно пишу тексты песен, а с помощью нейросети SUNO воплощаю свои музыкальные замыслы, экспериментирую с жанрами, звучанием и вокалом.</p>
+                <p>Представьте: ещё недавно ваши мысли существовали только на бумаге, а сегодня вы можете услышать их в полноценной песне!</p>
+                <p>Я также обучаюсь вайб-кодингу, создаю сайты, разрабатываю приложения, осваиваю новые цифровые инструменты и систематизирую свои рабочие процессы.</p>
+                <p>Кстати, сайт, на котором вы сейчас находитесь, я создала самостоятельно!</p>
+                <p>Для меня это увлекательная игра, в которой ты одновременно автор идеи, дизайнер, режиссёр и создатель собственного проекта.</p>
+                <p>Когда задуманное начинает получаться, испытываешь невероятное удовольствие.</p>
+                <p>Моя философия творчества:</p>
+                <p><strong>Человек + искусственный интеллект. Последнее слово всегда за человеком.</strong></p>
+                <h4 class="reading-heading"><span aria-hidden="true">🌷</span> Творчество как источник внутреннего счастья</h4>
+                <p>Знаете, как изменилось моё восприятие жизни благодаря творчеству?</p>
+                <p>Я стала замечать гораздо больше прекрасного вокруг себя. Даже в пасмурной погоде, сером небе, осеннем дожде или одиноком вечере можно увидеть историю, которая однажды превратится в красивую песню.</p>
+                <p>Дома я пою, танцую, с помощью специальных программ отделяю инструментальную часть от своих песен, беру микрофон и работаю над собственным голосом.</p>
+                <p>Это приносит мне радость, поддерживает хорошее настроение и наполняет энергией.</p>
+                <p>Мне не хочется ждать, когда кто-то другой сделает меня счастливой. Мне хочется самой создавать своё состояние счастья и делиться им с окружающими.</p>
+                <p><strong>Не искать счастье в другом человеке, а научиться быть счастливой самой.</strong></p>
+                <p>Ведь состояние человека влияет и на состояние тех, кто находится рядом.</p>
+                <p>Мне особенно хочется, чтобы женщины и девушки научились любить себя, раскрывать свою индивидуальность, не растворяться в отношениях и не терять собственные мечты.</p>
+                <p>Чтобы рядом с любимым человеком они становились ещё ярче, но при этом сохраняли себя.</p>
+                <h4 class="reading-heading"><span aria-hidden="true">💡</span> Творить можно в любом возрасте</h4>
+                <p>Я убеждена, что начать писать стихи, создавать песни и осваивать современные технологии можно в любом возрасте.</p>
+                <p>Особенно мне хочется вдохновить людей, которым за 60 и 70 лет.</p>
+                <p>Творчество помогает поддерживать интеллектуальную активность, тренировать внимание, воображение, память и образное мышление.</p>
+                <p>Представьте, какую радость испытают ваши дети и внуки, когда приедут к вам в гости, а вы прочитаете им собственное стихотворение или включите песню, которую создали сами!</p>
+                <p>Вы не тосковали в ожидании встречи, а жили интересной жизнью, были увлечены мыслительным процессом, создавали что-то новое.</p>
+                <p>Разве это не прекрасно?</p>
+                <p>Возраст — не причина отказываться от новых возможностей.</p>
+                <h4 class="reading-heading"><span aria-hidden="true">✦</span> Моя жизнь — не только творчество</h4>
+                <p>Я MLM-предприниматель, имею большой опыт в продажах, управлении, выступлениях перед аудиторией, обучении людей и построении команд.</p>
+                <p>Мне нравится поддерживать людей, помогать им развиваться, видеть их рост и результаты.</p>
+                <p>Но я не стремлюсь никого убеждать идти за мной. Мне хочется двигаться вместе с теми, кому действительно интересно развиваться, учиться и создавать.</p>
+                <p>Я окончила четыре финансовые школы, изучаю инвестиционные инструменты, управляю собственным портфелем и владею навыками торговли криптовалютой.</p>
+                <p>Мне интересно понимать, как работают финансы, как можно монетизировать свои знания, способности и внутренний потенциал.</p>
+                <p>Я не хочу ограничивать себя одной профессией или одним направлением. Мир настолько многогранен, что мне хочется изучать его с разных сторон.</p>
+                <h4 class="reading-heading"><span aria-hidden="true">🤝</span> Объединяю людей, идеи и возможности</h4>
+                <p>Я активно посещаю онлайн- и офлайн-нетворкинги, в том числе в Москве, знакомлюсь с интересными людьми, обмениваюсь опытом и расширяю своё окружение.</p>
+                <p>Среди моих знакомых есть предприниматели, инвесторы, банкиры, актёры, артисты, продюсеры, в том числе работающие на Первом канале, телерадиоведущие, маркетологи и специалисты различных направлений.</p>
+                <p>Мне нравится замечать сильные стороны людей, видеть их потенциал и понимать, кто кому может быть полезен.</p>
+                <p>Я могу объединять людей по интересам, целям и профессиональным возможностям, знакомить их друг с другом, помогать находить единомышленников и создавать условия для совместных проектов.</p>
+                <p>Возможно, именно в моём окружении есть человек, знакомство с которым откроет для вас новые возможности.</p>
+                <p>Для тех, кто захочет двигаться дальше, проявляться, развивать актёрское мастерство, работать на телевидении, радио или продвигать своё творчество, я постепенно буду открывать новые направления и знакомить с интересными специалистами.</p>
+                <p>Чем ярче вы проявляете свою индивидуальность, тем больше возможностей для интересных знакомств появляется в вашей жизни.</p>
+                <p>Люди, общение, обмен знаниями, опытом и энергией — огромная ценность!</p>
+                <h4 class="reading-heading"><span aria-hidden="true">🎙️</span> Давайте запишем нескучный подкаст!</h4>
+                <p>У вас есть собственный бизнес? Интересная профессия? Уникальный жизненный опыт или история, которой хочется поделиться?</p>
+                <p>Мы можем записать совместный подкаст, раскрыть вашу личность, поговорить о ваших достижениях, рассказать о ваших продуктах и услугах.</p>
+                <p>Это ещё одна возможность проявиться, повысить узнаваемость, привлечь внимание потенциальных клиентов и расширить аудиторию.</p>
+                <p>Мне хочется, чтобы люди учились не только создавать, но и интересно рассказывать о себе.</p>
+                <h4 class="reading-heading"><span aria-hidden="true">🎓</span> Приглашаю вас на мой авторский курс</h4>
+                <p>В школе нас учили читать, заучивать и анализировать стихотворения. Но далеко не каждого научили самостоятельно их писать.</p>
+                <p>Поэтому я разработала собственную методику работы с рифмой.</p>
+                <p>На моём курсе <strong>«Твоя песня с нуля»</strong> я научу вас работать со словами, изменять строки, находить интересные рифмы, создавать метафоры, сохранять общий смысл произведения и превращать свои мысли в песни.</p>
+                <p>Будут понятные схемы, практические задания, уроки в записи и живые эфиры.</p>
+                <p>Мы научимся использовать искусственный интеллект как инструмент реализации собственных творческих идей.</p>
+                <p>Я также поделюсь с вами интересными способами применения рифмы в повседневной жизни, общении, отношениях и профессиональной деятельности.</p>
+                <p>Для кого-то это станет любимым увлечением, для кого-то — способом самовыражения, а для кого-то — новым профессиональным направлением и возможностью заработка.</p>
+                <p>Необязательно родиться поэтом, музыкантом или композитором. Многие навыки можно развить.</p>
+                <p>Главное — желание попробовать!</p>
+                <h4 class="reading-heading"><span aria-hidden="true">🌟</span> Моя мечта и моя миссия</h4>
+                <p>Мне хочется, чтобы в этом мире стало больше счастливых, интересных, творческих и увлечённых людей.</p>
+                <p>Чтобы мы вместе создавали песни, писали стихи, снимали клипы, записывали подкасты, а возможно, однажды создавали музыку к фильмам и реализовывали большие творческие проекты.</p>
+                <p>Мне хочется помогать людям возвращать себя себе, раскрывать свои способности, находить новые смыслы и переставать откладывать жизнь на потом.</p>
+                <p>Я верю, что в каждом человеке есть талант. Иногда ему просто нужно помочь раскрыться.</p>
+                <p>Давайте вместе создавать прекрасное, вдохновлять друг друга и наполнять этот мир интересными историями!</p>
+                <p><strong>Не наблюдайте за чужой жизнью. Создавайте свою. Становитесь героями собственных романов!</strong></p>
+                <p>С любовью к жизни, людям и творчеству,</p>
+                <p><strong>Надежда Маренина</strong></p>
+                <p>Автор песен | Продюсер | Наставник | Предприниматель</p>
+              </div>
+            </details>
+          <div class="hero-links">
+            <a class="button dark" href="#course">Узнать о курсе</a>
+            <a class="button dark" href="#contacts">Написать мне</a>
+          </div>
         </div>
       </div>
     </section>
@@ -674,57 +320,124 @@ document.querySelectorAll('.release-carousel').forEach((carousel) => {
           <div class="artist-copy">
             <p class="kicker">Рок-альтернатива · Философия любви</p>
             <h2 id="demeos-title">DEMEOS</h2>
-            <p>Через DEMEOS я рассказываю истории от лица мужчины. Это песни о любви, цене выбора и решимости начать заново. Гитары и синтезаторы задают движение, а за припевом остаётся история.</p>
-            
-            <details><summary>Подробнее об артисте</summary><p>Куплеты напоминают доверительный разговор, а в припевах появляются гитарные риффы и танцевальный ритм. Некоторые песни близки по звучанию. Чтобы услышать разные стороны проекта, начните с энергичной «Привет» и сравните её с песней-притчей «Обернитесь». Для романтического настроения — «Дай мне надежду».</p><p>В центре многих песен — момент, когда герой решает, что делать дальше: отступить, поговорить начистоту или попробовать начать заново. Разговорные вставки звучат как мысли вслух. А в припеве к этим признаниям добавляются плотный ритм и гитары.</p></details>
+            <h3 class="reading-heading"><span aria-hidden="true">🎙️</span> DEMEOS — мужские чувства, рассказанные женским пером</h3>
+            <p>Приглашаю вас познакомиться с одним из моих авторских музыкальных проектов — DEMEOS.</p>
+            <p>Это мужчина, которого я создала в своём воображении, наделила характером, чувствами, амбициями, мечтами и собственным взглядом на жизнь.</p>
+            <p>Его истории рождаются в моих стихах, а голос и музыкальное звучание обретают форму благодаря искусственному интеллекту.</p>
+            <details class="editorial-reading">
+              <summary class="button contact-metal">Читать продолжение</summary>
+              <div>
+                <h4 class="reading-heading"><span aria-hidden="true">🪶</span> История рождения имени</h4>
+                <p>Больше года я писала песни, прежде чем решила выпустить их на музыкальные площадки.</p>
+                <p>Почти месяц я придумывала имена своим артистам. Хотелось создать что-то необычное, запоминающееся, индивидуальное. Но многие варианты уже были заняты другими исполнителями.</p>
+                <p>Так родилось имя DEMEOS.</p>
+                <p>В основу этого имени я вложила часть имени моего супруга. А по звучанию DEMEOS можно ассоциировать с древнегреческим словом demos (δῆμος), означающим «народ».</p>
+                <p>Мне понравилось это сочетание личной истории и более широкого смысла.</p>
+                <h4 class="reading-heading"><span aria-hidden="true">🎭</span> Какой он — мой DEMEOS?</h4>
+                <p>Я представляю его мужчиной примерно 35 лет.</p>
+                <p>Он уже не юный парень, но ещё далеко не тот человек, который устал от жизни.</p>
+                <p>Он активен, силён, амбициозен, любознателен, находится в движении, стремится к своим целям и открыт новым возможностям.</p>
+                <p>Он творческая личность, способная глубоко чувствовать, любить, переживать, мечтать и размышлять.</p>
+                <p>У него есть характер, достоинство, внутренний стержень и свои жизненные принципы.</p>
+                <p>В каждой песне я стараюсь раскрыть разные стороны его личности. Но в большинстве историй мне хочется видеть мужчину, который достоин моего уважения.</p>
+                <h4 class="reading-heading"><span aria-hidden="true">💭</span> Путешествие в мужскую психологию</h4>
+                <p>Мне всегда было интересно наблюдать за людьми, изучать психологию, понимать особенности мужского характера и поведения в отношениях.</p>
+                <p>Мужчины разных возрастов, профессий, социальных кругов и жизненных взглядов по-разному воспринимают окружающий мир.</p>
+                <p>Предприниматель, инвестор или человек, работающий в найме, могут иметь совершенно разные цели, амбиции, страхи, отношение к риску и представления о будущем.</p>
+                <p>В моём окружении было немало молодых инвесторов. Общение с ними позволяло мне наблюдать за их мышлением, стремлениями, отношением к жизни и способностью принимать решения.</p>
+                <p>Мне было интересно погружаться в мужскую роль, представлять себя на месте мужчины, пробовать чувствовать его переживания и выражать их через поэтические строки.</p>
+                <p>Образ DEMEOS — собирательный.</p>
+                <p>В нём есть черты разных людей, мои наблюдения, фантазии, жизненный опыт и представления о мужчине.</p>
+                <p>Иногда через его песни я произношу те слова, которые мужчина, возможно, чувствует, но не решается сказать.</p>
+                <p>А иногда я позволяю себе услышать именно то, что хотела бы услышать от любимого мужчины сама.</p>
+                <h4 class="reading-heading"><span aria-hidden="true">❤️</span> Когда мужчина говорит о чувствах</h4>
+                <p>Мне интересно раскрывать не только мужскую силу, но и внутреннюю глубину мужчины.</p>
+                <p>Его способность скучать, ждать, любить, ошибаться, переживать разлуку, бороться за свои чувства, мечтать о встрече и размышлять о будущем.</p>
+                <p>Ведь сила мужчины не исключает его способности быть нежным, романтичным и эмоциональным.</p>
+                <p>Мне хочется через свои песни помогать мужчинам и женщинам лучше понимать друг друга.</p>
+                <p>Я давала слушать произведения DEMEOS мужчинам, и мне было особенно приятно получать от них положительную обратную связь.</p>
+                <p>Они узнавали в песнях собственные эмоции, переживания и жизненные ситуации.</p>
+                <p>Для меня это стало подтверждением того, что через творчество можно попытаться взглянуть на мир глазами другого человека.</p>
+                <h4 class="reading-heading"><span aria-hidden="true">🎸</span> От романса до альтернативного рока</h4>
+                <p>Я люблю экспериментировать с музыкальными жанрами.</p>
+                <p>В какой-то момент молодые мужчины, слушавшие мои песни, посоветовали сделать звучание более эмоциональным, ярким и выразительным.</p>
+                <p>Так в моём творчестве появился альтернативный рок.</p>
+                <p>Этот жанр позволяет мне передавать более резкие эмоциональные переходы, внутреннюю борьбу, страсть, силу переживаний и напряжение чувств.</p>
+                <p>Иногда мне хочется, чтобы песня не просто красиво звучала, а заставляла человека остановиться, задуматься и прожить эту историю вместе с героем.</p>
+                <p>Когда слушатели признаются, что мои песни вызывают у них слёзы, я понимаю, насколько удивительной может быть сила сочетания слова и музыки.</p>
+                <h4 class="reading-heading"><span aria-hidden="true">📜</span> Мысленное путешествие во времена Пушкина</h4>
+                <p>Отдельное место в моём творчестве занимают романсы.</p>
+                <p>Когда я пишу их, мне нравится мысленно переноситься в эпоху Александра Сергеевича Пушкина.</p>
+                <p>В мир красивых признаний, писем, ожиданий, поэтических образов, глубоких чувств и особой культуры выражения эмоций.</p>
+                <p>Меня восхищает, с какой глубиной авторы прошлых эпох могли описывать человеческие переживания.</p>
+                <p>Для меня это своеобразное интеллектуальное путешествие во времени.</p>
+                <p>Я планирую ещё больше раскрывать это направление, экспериментировать с языком, образами и музыкальным звучанием, соединяя красоту прошлых эпох с возможностями современных технологий.</p>
+                <h4 class="reading-heading"><span aria-hidden="true">🎓</span> Мужчины, это приглашение и для вас!</h4>
+                <p>Мне хочется, чтобы мужчины тоже открывали в себе творческие способности.</p>
+                <p>Представьте, как будет приятно вашей любимой женщине услышать стихотворение или песню, которую вы создали специально для неё.</p>
+                <p>Возможно, вы давно хотели выразить свои чувства, но не находили подходящих слов.</p>
+                <p>На моём авторском курсе я покажу вам, как работать с рифмой, создавать интересные строки, передавать эмоции и использовать поэзию в самых разных жизненных ситуациях.</p>
+                <p>Творчество может стать вашей индивидуальной особенностью, добавить романтики в отношения, раскрыть новые стороны вашего характера и сделать общение ещё интереснее.</p>
+                <p>Не бойтесь экспериментировать и проявляться!</p>
+                <h4 class="reading-heading"><span aria-hidden="true">🎧</span> Приглашаю вас в мир DEMEOS</h4>
+                <p>Каждая его песня — отдельная история.</p>
+                <p>Возможно, в какой-то из них вы узнаете себя, свои чувства, мечты или человека, который занимает особое место в вашем сердце.</p>
+                <p>А некоторые истории пусть пока останутся тайной автора...</p>
+                <p>Слушайте, чувствуйте, размышляйте, вдохновляйтесь.</p>
+                <p><strong>Ведь иногда песня способна сказать то, для чего мы так долго не могли найти слов.</strong></p>
+                <p>С любовью к творчеству,</p>
+                <p><strong>Надежда Маренина</strong></p>
+                <p>Автор и создатель музыкального проекта DEMEOS</p>
+              </div>
+            </details>
           </div>
           <section class="tracklist" aria-labelledby="demeos-tracks">
             <h3 id="demeos-tracks">Песни DEMEOS</h3>
             <ol>
             <li class="track">
-              <img src="media-9.jpeg" width="3000" height="3000" alt="" loading="lazy">
+              <img src="lyubov-vopreki-player.webp" width="1440" height="1440" alt="" loading="lazy">
               <h4 id="track-lyubov-vopreki">Любовь вопреки</h4>
-              <audio controls preload="none" aria-labelledby="track-lyubov-vopreki">
+              <audio controlslist="nodownload" controls preload="none" aria-labelledby="track-lyubov-vopreki">
                 <source src="media-10.mp3" type="audio/mpeg">
                 Ваш браузер не поддерживает воспроизведение аудио.
               </audio>
             </li>
             <li class="track">
-              <img src="media-11.jpeg" width="3000" height="3000" alt="" loading="lazy">
+              <img src="vy-lyubili-player.webp" width="1440" height="1440" alt="" loading="lazy">
               <h4 id="track-vy-lyubili">Вы любили...</h4>
-              <audio controls preload="none" aria-labelledby="track-vy-lyubili">
+              <audio controlslist="nodownload" controls preload="none" aria-labelledby="track-vy-lyubili">
                 <source src="media-12.mp3" type="audio/mpeg">
                 Ваш браузер не поддерживает воспроизведение аудио.
               </audio>
             </li>
             <li class="track">
-              <img src="media-13.jpeg" width="3000" height="3000" alt="" loading="lazy">
+              <img src="privet-player.webp" width="1440" height="1440" alt="" loading="lazy">
               <h4 id="track-privet">Привет</h4>
-              <audio controls preload="none" aria-labelledby="track-privet">
+              <audio controlslist="nodownload" controls preload="none" aria-labelledby="track-privet">
                 <source src="media-14.mp3" type="audio/mpeg">
                 Ваш браузер не поддерживает воспроизведение аудио.
               </audio>
             </li>
             <li class="track">
-              <img src="media-15.png" width="3000" height="3000" alt="" loading="lazy">
+              <img src="na-vystavke-kartin-player.webp" width="1440" height="1440" alt="" loading="lazy">
               <h4 id="track-na-vystavke-kartin">На выставке картин</h4>
-              <audio controls preload="none" aria-labelledby="track-na-vystavke-kartin">
+              <audio controlslist="nodownload" controls preload="none" aria-labelledby="track-na-vystavke-kartin">
                 <source src="media-16.mp3" type="audio/mpeg">
                 Ваш браузер не поддерживает воспроизведение аудио.
               </audio>
             </li>
             <li class="track">
-              <img src="media-17.jpeg" width="3000" height="3000" alt="" loading="lazy">
+              <img src="vernis-player.webp" width="1440" height="1440" alt="" loading="lazy">
               <h4 id="track-vernis">Вернись</h4>
-              <audio controls preload="none" aria-labelledby="track-vernis">
+              <audio controlslist="nodownload" controls preload="none" aria-labelledby="track-vernis">
                 <source src="media-18.mp3" type="audio/mpeg">
                 Ваш браузер не поддерживает воспроизведение аудио.
               </audio>
             </li>
             <li class="track">
-              <img src="media-19.jpeg" width="3000" height="3000" alt="" loading="lazy">
+              <img src="na-skorosti-player.webp" width="1440" height="1440" alt="" loading="lazy">
               <h4 id="track-na-skorosti">На скорости</h4>
-              <audio controls preload="none" aria-labelledby="track-na-skorosti">
+              <audio controlslist="nodownload" controls preload="none" aria-labelledby="track-na-skorosti">
                 <source src="media-20.mp3" type="audio/mpeg">
                 Ваш браузер не поддерживает воспроизведение аудио.
               </audio>
@@ -732,16 +445,13 @@ document.querySelectorAll('.release-carousel').forEach((carousel) => {
             </ol>
             <section class="release-carousel" aria-labelledby="demeos-releases">
             <div class="release-header">
-              <h3 id="demeos-releases">DEMEOS на музыкальных площадках</h3>
-              <div>
-                <button type="button" data-step="-1" aria-label="Предыдущая обложка">←</button>
-                <button type="button" data-step="1" aria-label="Следующая обложка">→</button>
-              </div>
+              <h3 id="demeos-releases">DEMEOS на музыкальных площадках</h3><div class="release-controls"><button type="button" class="release-spin">Вращать</button> <button type="button" class="release-sound" aria-pressed="true">Звук</button></div>
             </div>
-            <ul class="release-rail">
-              <li><a href="https://band.link/20lJJ" target="_blank" rel="noopener"><img src="media-21.jpeg" alt="" loading="lazy">Мы ненормальные<span class="release-listen">Слушать</span></a></li>
-              <li><a href="https://band.link/Wq2LI" target="_blank" rel="noopener"><img src="media-22.jpeg" alt="" loading="lazy">Врываемся в лето<span class="release-listen">Слушать</span></a></li>
-              <li><a href="https://band.link/cuahX" target="_blank" rel="noopener"><img src="media-23.jpeg" alt="" loading="lazy">Обернитесь<span class="release-listen">Слушать</span></a></li>
+            <ul class="release-rail" tabindex="0" aria-label="Вращайте колесо жестом или клавишами влево и вправо">
+              <li><a href="https://band.link/20lJJ" target="_blank" rel="noopener"><img src="my-nenormalnye-384.jpg" alt="" loading="lazy">Мы ненормальные<span class="release-listen">Слушать</span></a></li>
+              <li data-release-center><a href="https://band.link/6eclx" target="_blank" rel="noopener"><img src="turbulentnost-v-lyubvi-384.jpg" alt="" loading="lazy">Турбулентность в любви<span class="release-listen">Слушать</span></a></li>
+              <li><a href="https://band.link/PCmf9" target="_blank" rel="noopener"><img src="osen-ne-day-grustit-384.jpg" alt="" loading="lazy">Осень, не дай грустить<span class="release-listen">Слушать</span></a></li>
+              <li><a href="https://band.link/kcfsm" target="_blank" rel="noopener"><img src="tebya-segodnya-dozhdik-384.jpg" alt="" loading="lazy">Тебя сегодня дождик целовал<span class="release-listen">Слушать</span></a></li>
               <li aria-hidden="true"><span></span></li>
               <li aria-hidden="true"><span></span></li>
               <li aria-hidden="true"><span></span></li>
@@ -759,6 +469,9 @@ document.querySelectorAll('.release-carousel').forEach((carousel) => {
               <li aria-hidden="true"><span></span></li>
               <li aria-hidden="true"><span></span></li>
               <li aria-hidden="true"><span></span></li>
+              <li><a href="https://band.link/p4sxc" target="_blank" rel="noopener"><img src="tantsuy-so-mnoy-384.jpg" alt="" loading="lazy">Танцуй со мной<span class="release-listen">Слушать</span></a></li>
+              <li><a href="https://band.link/Wq2LI" target="_blank" rel="noopener"><img src="vryvaemsya-v-leto-384.jpg" alt="" loading="lazy">Врываемся в лето<span class="release-listen">Слушать</span></a></li>
+              <li><a href="https://band.link/cuahX" target="_blank" rel="noopener"><img src="obernites-384.jpg" alt="" loading="lazy">Обернитесь<span class="release-listen">Слушать</span></a></li>
             </ul>
           </section>
         </section>
@@ -769,58 +482,145 @@ document.querySelectorAll('.release-carousel').forEach((carousel) => {
           <div class="artist-copy">
             <p class="kicker">Рок-альтернатива · Философия любви</p>
             <h2 id="univlada-title">UniVlada</h2>
-            <p>Через UniVlada я рассказываю истории от лица женщины. Это песни о близости, уважении к себе и смелости доверять своим чувствам. Тихие клавишные куплеты переходят в танцевальные припевы.</p>
-            
-            <details><summary>Подробнее об артисте</summary><p>Голос UniVlada остаётся мягким даже в песнях о расставаниях. Кому-то будет ближе эта интонация разговора, а кто-то в таких песнях захочет услышать более резкую кульминацию. Начать можно со «Слушай сердце», «Поправляй мне крылья» или «Я не буду душить любовью».</p><p>В песнях UniVlada близость часто соседствует со свободой. «Поправляй мне крылья» можно услышать как просьбу о поддержке, а «Я не буду душить любовью» — как размышление о том, как дать другому человеку пространство. Фортепиано и мягкие клавишные оставляют место словам в куплетах, а в припевах вступает танцевальный ритм.</p></details>
+            <h3 class="reading-heading"><span aria-hidden="true">🎼</span> UniVlada — когда женская душа обретает голос</h3>
+            <p>Приглашаю вас познакомиться с моей творческой героиней — UniVlada.</p>
+            <p>В её песнях живут мои мысли, чувства, переживания, мечты, фантазии и размышления о любви, отношениях, женственности и внутренней силе.</p>
+            <p>Это женщина, которая умеет глубоко чувствовать, но при этом не перестаёт мечтать, развиваться, ставить перед собой цели и открывать новые горизонты.</p>
+            <p>Возможно, именно через неё я наиболее полно выражаю свой внутренний мир.</p>
+            <details class="editorial-reading">
+              <summary class="button contact-metal">Читать продолжение</summary>
+              <div>
+                <h4 class="reading-heading"><span aria-hidden="true">✨</span> Как родилось имя UniVlada</h4>
+                <p>Когда я решила выпустить свои песни на музыкальные площадки, мне хотелось придумать для своей артистки особенное имя.</p>
+                <p>Имя, которое будет уникальным, красивым, запоминающимся и при этом сохранит частичку моей личной истории.</p>
+                <p>Так из сочетания двух слов родилось имя UniVlada.</p>
+                <p>В нём осталась память о людях, которые были рядом со мной в тот период жизни, когда я писала свои песни.</p>
+                <p>У каждого творческого человека есть истории, которыми он готов поделиться, и есть те, которые хочется сохранить только для себя.</p>
+                <p>Поэтому некоторые подробности рождения моих песен и творческих образов пусть пока останутся моей маленькой тайной.</p>
+                <p>Ведь в женщине должна оставаться загадка...</p>
+                <h4 class="reading-heading"><span aria-hidden="true">✦</span> UniVlada — моё творческое отражение</h4>
+                <p>Однажды я решила с помощью искусственного интеллекта проанализировать характер своей героини через написанные мной песни.</p>
+                <p>Мне было интересно посмотреть на неё со стороны.</p>
+                <p>В результате анализа передо мной появился образ сильной девушки, женщины, у которой есть цели, амбиции, мечты, стремление становиться лучше и смотреть на окружающий мир позитивно.</p>
+                <p>Женщины, которая умеет любить, чувствовать, переживать, но при этом хочет оставаться собой.</p>
+                <p>И я поняла, насколько сильно в этой героине отражаюсь сама.</p>
+                <p>UniVlada — это не просто артистка. Это одна из форм моего творческого самовыражения.</p>
+                <p>Через неё я позволяю своим мыслям звучать, эмоциям обретать форму, а воображению создавать новые истории.</p>
+                <h4 class="reading-heading"><span aria-hidden="true">❤️</span> Любовь, чувства и отношения</h4>
+                <p>Любовь занимает особое место в моём творчестве.</p>
+                <p>Каждая песня — это маленькая история человеческих отношений.</p>
+                <p>Встречи, ожидания, нежность, страсть, разлука, воспоминания, надежда, разочарование, прощание и новые мечты.</p>
+                <p>В некоторых произведениях живут мои собственные переживания. В других — истории, созданные воображением, наблюдениями за людьми и размышлениями о жизни.</p>
+                <p>Но даже выдуманная история может быть наполнена настоящими эмоциями.</p>
+                <p>Мне нравится через метафоры и поэтические образы передавать то, что иногда сложно выразить обычными словами.</p>
+                <p>Возможно, слушая мои песни, вы узнаете в них свои собственные чувства.</p>
+                <p>И тогда наши истории на несколько минут станут ближе друг другу.</p>
+                <h4 class="reading-heading"><span aria-hidden="true">🦋</span> Вернуть себя себе</h4>
+                <p>Мне особенно хочется через творчество обращаться к женщинам и девушкам.</p>
+                <p>Хочется, чтобы каждая женщина научилась любить себя, ценить свою индивидуальность, раскрывать способности, сохранять собственные интересы и не растворяться полностью в отношениях.</p>
+                <p>Любовь прекрасна, когда рядом с другим человеком мы становимся счастливее, ярче, интереснее, но при этом не теряем себя.</p>
+                <p>Мне хочется, чтобы женщина не жила только ожиданием звонка, сообщения, встречи или внимания любимого мужчины.</p>
+                <p>Чтобы у неё была своя интересная жизнь, свои мечты, увлечения, цели, окружение и собственные достижения.</p>
+                <p>Чтобы она не наблюдала за тем, как кто-то другой проживает красивую историю, а сама становилась героиней своего романа.</p>
+                <p><strong>Не искать человека, который сделает тебя счастливой, а самой научиться создавать своё состояние счастья.</strong></p>
+                <h4 class="reading-heading"><span aria-hidden="true">🌷</span> Женственность и внутренняя сила</h4>
+                <p>Я не считаю, что сильная женщина должна перестать быть нежной, романтичной, эмоциональной или мечтательной.</p>
+                <p>Мне нравится сочетание женственности, любознательности, амбициозности, достоинства и способности любить.</p>
+                <p>Можно быть сильной и при этом нуждаться в объятиях.</p>
+                <p>Можно быть самостоятельной и мечтать о красивых отношениях.</p>
+                <p>Можно быть успешной и оставаться романтичной.</p>
+                <p>Можно переживать разлуку и продолжать создавать свою интересную жизнь.</p>
+                <p>Именно эту многогранность женской личности я стараюсь передавать через творчество UniVlada.</p>
+                <h4 class="reading-heading"><span aria-hidden="true">🎼</span> Когда эмоции превращаются в искусство</h4>
+                <p>Творчество научило меня иначе смотреть на многие жизненные ситуации.</p>
+                <p>Вместо того чтобы просто погружаться в переживания, я могу взять лист бумаги, начать работать со словами, рифмами, образами и превратить свои эмоции в произведение.</p>
+                <p>А затем услышать, как мои мысли обретают музыкальное звучание.</p>
+                <p>Это невероятно увлекательный процесс!</p>
+                <p>Иногда одна песня становится своеобразным завершением эмоциональной истории. Иногда она открывает новые смыслы. А иногда просто дарит прекрасное настроение.</p>
+                <p>Я пою свои песни дома, танцую, экспериментирую с голосом и наслаждаюсь тем, что однажды родилось в моём воображении.</p>
+                <p>Мне хочется, чтобы и вы испытали эту радость.</p>
+                <h4 class="reading-heading"><span aria-hidden="true">🪶</span> Раскройте свой внутренний потенциал</h4>
+                <p>Я верю, что в каждом человеке есть способности, которые можно развивать.</p>
+                <p>Возможно, вы никогда не писали стихов.</p>
+                <p>Возможно, считаете, что у вас нет музыкального таланта.</p>
+                <p>А может быть, давно мечтали создать собственную песню, но не знали, с чего начать.</p>
+                <p>Сегодня у нас есть удивительные инструменты, которые помогают воплощать идеи, экспериментировать, учиться и открывать новые стороны своей личности.</p>
+                <p>Искусственный интеллект может стать вашим помощником, но именно вы будете автором идеи, режиссёром своего творческого процесса и создателем собственной истории.</p>
+                <p>Я хочу научить вас работать с рифмой, выражать свои мысли, создавать песни и получать удовольствие от самореализации.</p>
+                <p>А самое главное — помочь вам увидеть, насколько интересной и многогранной личностью вы можете стать.</p>
+                <h4 class="reading-heading"><span aria-hidden="true">🎬</span> Давайте создавать прекрасное вместе</h4>
+                <p>Мне хочется, чтобы наше творчество не ограничивалось только стихами и песнями.</p>
+                <p>Впереди могут быть музыкальные клипы, видеоролики, подкасты, интересные знакомства, совместные проекты и, возможно, песни для будущих фильмов.</p>
+                <p>Мне хочется объединять людей, которые готовы вдохновлять друг друга, делиться опытом, создавать новое и наполнять этот мир красотой.</p>
+                <p>Чтобы благодаря нашему общению и творчеству становилось больше счастливых людей.</p>
+                <p>Чтобы каждый мог раскрыть свой талант, найти своё направление, а при желании — научиться монетизировать собственные способности.</p>
+                <h4 class="reading-heading"><span aria-hidden="true">🎧</span> Приглашаю вас в мир UniVlada</h4>
+                <p>Слушайте мои песни, проживайте истории вместе с моей героиней, находите в них близкие вам мысли и чувства.</p>
+                <p>Возможно, однажды вы тоже захотите написать собственное стихотворение, создать песню или рассказать миру свою уникальную историю.</p>
+                <p>И я с удовольствием помогу вам сделать первые шаги.</p>
+                <p><strong>Любите, мечтайте, творите, проявляйтесь! Не откладывайте свою жизнь на потом. Становитесь героями собственных романов!</strong></p>
+                <p>С любовью и вдохновением,</p>
+                <p><strong>Надежда Маренина</strong></p>
+                <p>Автор и создатель музыкального проекта UniVlada</p>
+              </div>
+            </details>
           </div>
           <section class="tracklist" aria-labelledby="univlada-tracks">
             <h3 id="univlada-tracks">Песни UniVlada</h3>
             <ol>
             <li class="track">
-              <img src="media-25.jpeg" width="3000" height="3000" alt="" loading="lazy">
-              <h4 id="univlada-nash-vecher">Наш вечер</h4>
-              <audio controls preload="none" aria-labelledby="univlada-nash-vecher">
-                <source src="media-26.mp3" type="audio/mpeg">
+              <img src="zapah-tvoego-tela-player.webp" width="1440" height="1440" alt="" loading="lazy">
+              <h4 id="univlada-zapah-tvoego-tela">Запах твоего тела</h4>
+              <audio controlslist="nodownload" controls preload="none" aria-labelledby="univlada-zapah-tvoego-tela">
+                <source src="zapah-tvoego-tela.mp3" type="audio/mpeg">
                 Ваш браузер не поддерживает воспроизведение аудио.
               </audio>
             </li>
             <li class="track">
-              <img src="media-27.jpeg" width="3000" height="3000" alt="" loading="lazy">
-              <h4 id="univlada-leti-oblako">Лети, облако, лети</h4>
-              <audio controls preload="none" aria-labelledby="univlada-leti-oblako">
-                <source src="media-28.mp3" type="audio/mpeg">
+              <img src="my-vzletaem-player.webp" width="1440" height="1440" alt="" loading="lazy">
+              <h4 id="univlada-my-vzletaem">Мы взлетаем</h4>
+              <audio controlslist="nodownload" controls preload="none" aria-labelledby="univlada-my-vzletaem">
+                <source src="my-vzletaem.mp3" type="audio/mpeg">
                 Ваш браузер не поддерживает воспроизведение аудио.
               </audio>
             </li>
             <li class="track">
-              <img src="media-29.jpeg" width="3000" height="3000" alt="" loading="lazy">
-              <h4 id="univlada-napishite-mne">Напишите мне</h4>
-              <audio controls preload="none" aria-labelledby="univlada-napishite-mne">
-                <source src="media-30.mp3" type="audio/mpeg">
-                Ваш браузер не поддерживает воспроизведение аудио.
-              </audio>
-            </li>
-            <li class="track">
-              <img src="media-31.jpeg" width="3000" height="3000" alt="" loading="lazy">
-              <h4 id="track-kogda-ya-voydu">Когда я войду в твой дом</h4>
-              <audio controls preload="none" aria-labelledby="track-kogda-ya-voydu">
-                <source src="media-32.mp3" type="audio/mpeg">
-                Ваш браузер не поддерживает воспроизведение аудио.
-              </audio>
-            </li>
-            <li class="track">
-              <img src="media-33.jpeg" width="3000" height="3000" alt="" loading="lazy">
+              <img src="kraski-moey-dushi-player.webp" width="1440" height="1440" alt="" loading="lazy">
               <h4 id="track-kraski-moey-dushi">Краски моей души</h4>
-              <audio controls preload="none" aria-labelledby="track-kraski-moey-dushi">
+              <audio controlslist="nodownload" controls preload="none" aria-labelledby="track-kraski-moey-dushi">
                 <source src="media-34.mp3" type="audio/mpeg">
                 Ваш браузер не поддерживает воспроизведение аудио.
               </audio>
             </li>
             <li class="track">
-              <img src="media-35.jpeg" width="3000" height="3000" alt="" loading="lazy">
+              <img src="kogda-ya-voydu-player.webp" width="1440" height="1440" alt="" loading="lazy">
+              <h4 id="track-kogda-ya-voydu">Когда я войду в твой дом</h4>
+              <audio controlslist="nodownload" controls preload="none" aria-labelledby="track-kogda-ya-voydu">
+                <source src="media-32.mp3" type="audio/mpeg">
+                Ваш браузер не поддерживает воспроизведение аудио.
+              </audio>
+            </li>
+            <li class="track">
+              <img src="leti-oblako-player.webp" width="1440" height="1440" alt="" loading="lazy">
+              <h4 id="univlada-leti-oblako">Лети, облако, лети</h4>
+              <audio controlslist="nodownload" controls preload="none" aria-labelledby="univlada-leti-oblako">
+                <source src="media-28.mp3" type="audio/mpeg">
+                Ваш браузер не поддерживает воспроизведение аудио.
+              </audio>
+            </li>
+            <li class="track">
+              <img src="s-toboy-player.webp" width="1440" height="1440" alt="" loading="lazy">
               <h4 id="track-s-toboy">С тобой...</h4>
-              <audio controls preload="none" aria-labelledby="track-s-toboy">
+              <audio controlslist="nodownload" controls preload="none" aria-labelledby="track-s-toboy">
                 <source src="media-36.mp3" type="audio/mpeg">
+                Ваш браузер не поддерживает воспроизведение аудио.
+              </audio>
+            </li>
+            <li class="track">
+              <img src="napishite-mne-player.webp" width="1440" height="1440" alt="" loading="lazy">
+              <h4 id="univlada-napishite-mne">Напишите мне</h4>
+              <audio controlslist="nodownload" controls preload="none" aria-labelledby="univlada-napishite-mne">
+                <source src="media-30.mp3" type="audio/mpeg">
                 Ваш браузер не поддерживает воспроизведение аудио.
               </audio>
             </li>
@@ -828,16 +628,13 @@ document.querySelectorAll('.release-carousel').forEach((carousel) => {
           </section>
           <section class="release-carousel" aria-labelledby="univlada-releases">
             <div class="release-header">
-              <h3 id="univlada-releases">UniVlada на музыкальных площадках</h3>
-              <div>
-                <button type="button" data-step="-1" aria-label="Предыдущая обложка">←</button>
-                <button type="button" data-step="1" aria-label="Следующая обложка">→</button>
-              </div>
+              <h3 id="univlada-releases">UniVlada на музыкальных площадках</h3><div class="release-controls"><button type="button" class="release-spin">Вращать</button> <button type="button" class="release-sound" aria-pressed="true">Звук</button></div>
             </div>
-            <ul class="release-rail">
-              <li><a href="https://band.link/ytSNJ" target="_blank" rel="noopener"><img src="media-37.jpeg" alt="" loading="lazy">Слушай сердце<span class="release-listen">Слушать</span></a></li>
-              <li><a href="https://band.link/AeLVo" target="_blank" rel="noopener"><img src="media-38.jpeg" alt="" loading="lazy">Когда я увижу твои глаза<span class="release-listen">Слушать</span></a></li>
-              <li><a href="https://band.link/loeJB" target="_blank" rel="noopener"><img src="media-39.jpeg" alt="" loading="lazy">Тем, кого оставили<span class="release-listen">Слушать</span></a></li>
+            <ul class="release-rail" tabindex="0" aria-label="Вращайте колесо жестом или клавишами влево и вправо">
+              <li><a href="https://band.link/ytSNJ" target="_blank" rel="noopener"><img src="slushay-serdtse-384.jpg" alt="" loading="lazy">Слушай сердце<span class="release-listen">Слушать</span></a></li>
+              <li><a href="https://band.link/AeLVo" target="_blank" rel="noopener"><img src="tvoi-glaza-384.jpg" alt="" loading="lazy">Когда я увижу твои глаза<span class="release-listen">Слушать</span></a></li>
+              <li><a href="https://band.link/loeJB" target="_blank" rel="noopener"><img src="tem-kogo-ostavili-384.jpg" alt="" loading="lazy">Тем, кого оставили<span class="release-listen">Слушать</span></a></li>
+              <li><a href="https://band.link/bPYiP" target="_blank" rel="noopener"><img src="popravlyay-mne-krylya-384.jpg" alt="" loading="lazy">Поправляй мне крылья<span class="release-listen">Слушать</span></a></li>
               <li aria-hidden="true"><span></span></li>
               <li aria-hidden="true"><span></span></li>
               <li aria-hidden="true"><span></span></li>
@@ -855,6 +652,9 @@ document.querySelectorAll('.release-carousel').forEach((carousel) => {
               <li aria-hidden="true"><span></span></li>
               <li aria-hidden="true"><span></span></li>
               <li aria-hidden="true"><span></span></li>
+              <li><a href="https://band.link/5qpym" target="_blank" rel="noopener"><img src="ty-ne-dostoin-moey-lyubvi-384.jpg" alt="" loading="lazy">Ты не достоин моей любви<span class="release-listen">Слушать</span></a></li>
+              <li><a href="https://band.link/sxbyu" target="_blank" rel="noopener"><img src="ya-dyshu-teper-toboy-384.jpg" alt="" loading="lazy">Я дышу теперь тобой<span class="release-listen">Слушать</span></a></li>
+              <li><a href="https://band.link/fo4ps" target="_blank" rel="noopener"><img src="ya-ne-budu-dushit-lyubovyu-384.jpg" alt="" loading="lazy">Я не буду душить любовью<span class="release-listen">Слушать</span></a></li>
             </ul>
           </section>
         </section>
@@ -864,17 +664,81 @@ document.querySelectorAll('.release-carousel').forEach((carousel) => {
     <section class="light course" id="course" aria-labelledby="course-title">
       <div class="wrap course-layout">
         <div class="logo-panel course-logo"><img src="media-40.png" width="1254" height="1254" alt="Логотип курса: свиток, перо и ноты" loading="lazy"></div>
-        <div class="course-copy"><p class="kicker">Курс в подготовке</p><h2 id="course-title">Как рождаются<br>стихи и песни</h2>
+        <div class="course-copy"><h2 id="course-title">Курс «Формула притяжения через творчество»</h2>
         <div class="text"><p>Готовлю курс о том, как превратить мысль или личную историю в стихотворение или текст песни.</p><button class="button dark" id="open-demo" type="button">Открыть демоформу</button></div></div>
       </div>
     </section>
 
+    <section class="promotion" id="promotion" aria-labelledby="promotion-title">
+      <div class="wrap editorial">
+        <div class="promotion-intro">
+          <h2 id="promotion-title">Со мной — ваши новые возможности продвижения</h2>
+          <p>От создания первой песни до профессионального развития в мире искусства и медиа.</p>
+          <ul class="promotion-directions">
+            <li>Актёрское мастерство</li>
+            <li>Школа телевидения</li>
+            <li>Радио и медиапродвижение</li>
+            <li>Вокал и сценическая речь</li>
+          </ul>
+          <p>Знакомься с профессионалами, учись, раскрывай свои способности и выходи на новый уровень творческой реализации.</p>
+        </div>
+        <div class="partner-list">
+          <article class="partner-card">
+            <img src="lev-churikov.webp" width="720" height="788" alt="Лев Чуриков" loading="lazy">
+            <h4>Лев Чуриков</h4>
+            <p>Ведущий, артист, тренер по речи</p>
+            <p>г. Москва</p>
+            <button type="button" class="button contact-metal partner-more" disabled>Подробнее</button>
+          </article>
+          <article class="partner-card">
+            <img src="irina-radchenko.webp" width="720" height="788" alt="Ирина Радченко" loading="lazy">
+            <h4>Ирина Радченко</h4>
+            <p>Продюсер Первого канала, корреспондент телеканалов «Россия 1» и «Матч ТВ», директор Школы телеведущих и ораторского мастерства.</p>
+            <p>г. Москва</p>
+            <button type="button" class="button contact-metal partner-more" disabled>Подробнее</button>
+          </article>
+          <article class="partner-card">
+            <img src="sergey-korolev.webp" width="720" height="788" alt="Сергей Королёв" loading="lazy">
+            <h4>Сергей Королёв</h4>
+            <p>Актёр, психолог, бизнес-тренер, спикер</p>
+            <p>г. Москва</p>
+            <button type="button" class="button contact-metal partner-more" disabled>Подробнее</button>
+          </article>
+          <article class="partner-card">
+            <img src="artem-lyosin.webp" width="720" height="788" alt="Артём Лёсин" loading="lazy">
+            <h4>Артём Лёсин</h4>
+            <p>Ментор, тренер по публичным выступлениям, ведущий</p>
+            <p>г. Москва</p>
+            <button type="button" class="button contact-metal partner-more" disabled>Подробнее</button>
+          </article>
+          <article class="partner-card">
+            <img src="natali-severr.webp" width="720" height="788" alt="Натали Северр" loading="lazy">
+            <h4>Натали Северр</h4>
+            <p>Певица, тренер по вокалу</p>
+            <p>г. Москва</p>
+            <button type="button" class="button contact-metal partner-more" disabled>Подробнее</button>
+          </article>
+        </div>
+        <div class="podcast-studio">
+          <img class="podcast-studio-logo" src="podcast-prosto.jpg" width="230" height="97" alt="Студия «Подкаст Просто»" loading="lazy">
+          <p>г. Москва</p>
+          <p>Съёмка курсов, уроков и вебинаров. Запись интервью. Контент под ключ.</p>
+          <button type="button" class="button contact-metal" disabled>Подробно</button>
+        </div>
+      </div>
+    </section>
+
     <section class="contacts" id="contacts" aria-labelledby="contacts-title">
-      <div class="wrap editorial"><h2 id="contacts-title">Контакты</h2><p>Контакты для связи по вопросам творчества, сотрудничества и курса появятся здесь.</p></div>
+      <div class="wrap editorial"><h2 id="contacts-title">Контакты</h2><div class="contact-actions">
+        <a class="button contact-metal" href="mailto:univlada888@gmail.com">Написать на почту <small>univlada888@gmail.com</small></a>
+        <a class="button contact-metal" href="https://t.me/UniVlada" target="_blank" rel="noopener">Написать в Telegram <small>@UniVlada</small></a>
+        <a class="button contact-metal" href="tel:+79067642224">Позвонить мне <small>+7 906 764 2224</small></a>
+        <a class="button contact-metal" role="link" aria-disabled="true">Стать спонсором</a>
+      </div></div>
     </section>
   </main>
 
-  <footer class="footer"><div class="wrap bar"><span>Надежда Маренина</span><a href="#home">К началу страницы ↑</a></div></footer>
+  <footer class="footer"><div class="wrap bar"><span>Надежда Маренина<br><strong>© Все права защищены.</strong></span><a href="#home">К началу страницы ↑</a></div></footer>
 
   <dialog id="demo" aria-labelledby="demo-title">
     <div class="dialog-head"><h2 id="demo-title">Демоформа курса</h2><button class="close" type="button" aria-label="Закрыть форму">×</button></div>
